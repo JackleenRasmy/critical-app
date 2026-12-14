@@ -1,0 +1,414 @@
+{
+  "schema": "casp-checklist/1",
+  "extractor_version": "1.0",
+  "design_key": "systematic_review",
+  "design_label": "Systematic Review",
+  "name": "CASP Checklist: For systematic reviews",
+  "version": "2024",
+  "citation_year": "2024",
+  "citation_example": "Critical Appraisal Skills Programme (2024). CASP (insert name of checklist i.e. systematic reviews.) [online] Available at: insert URL. Accessed: insert date accessed.",
+  "licence": "©CASP this work is licensed under the Creative Commons Attribution – Non-Commercial- Share A like. To view a copy of this licence, visit https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "attribution_note": "",
+  "preamble": "During critical appraisal, never make assumptions about what the researchers have done. If it is not possible to tell, use the “Can’t tell” response box. If you can’t tell, at best it means the researchers have not been explicit or transparent, but at worst it could mean the researchers have not undertaken a particular task or process. Once you’ve finished the critical appraisal, if there are a large number of “Can’t tell” responses, consider whether the findings of the study are trustworthy and interpret the results with caution.",
+  "source": {
+    "publisher": "Critical Appraisal Skills Programme (CASP)",
+    "file": "CASP-checklist-systematic-reviews-checklist-2024.pdf",
+    "sha256": "c57f2163ee53a5a44416deb208bf6cbc4d31199f2b9f51813ea6cead4f0a0a71",
+    "page_count": 6,
+    "pdf_created": "20260309",
+    "pdf_title": "Systematic Reviews of Observational Studies Checklist"
+  },
+  "items": [
+    {
+      "kind": "section",
+      "letter": "A",
+      "title": "Are the results of the review valid?",
+      "page": 2
+    },
+    {
+      "kind": "question",
+      "id": "1",
+      "number": 1,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "A",
+      "section_title": "Are the results of the review valid?",
+      "text": "Did the review address a clearly focused question?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER WHETHER:",
+      "guidance": [
+        {
+          "type": "text",
+          "text": "Did the researchers state a research question?",
+          "page": 2
+        },
+        {
+          "type": "text",
+          "text": "For a systematic review, a research question can be ‘formulated’ in terms of the PECO framework:",
+          "page": 2
+        },
+        {
+          "type": "bullet",
+          "text": "Population",
+          "page": 2
+        },
+        {
+          "type": "bullet",
+          "text": "Exposure/Risk factor",
+          "page": 2
+        },
+        {
+          "type": "bullet",
+          "text": "Comparator/Controls",
+          "page": 2
+        },
+        {
+          "type": "bullet",
+          "text": "Outcome/s or Event/s",
+          "page": 2
+        }
+      ],
+      "supplementary": [],
+      "page": 2
+    },
+    {
+      "kind": "question",
+      "id": "2",
+      "number": 2,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "A",
+      "section_title": "Are the results of the review valid?",
+      "text": "Did the authors look for the right type of papers?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER WHETHER:",
+      "guidance": [
+        {
+          "type": "text",
+          "text": "The best sort of studies’ would",
+          "page": 2
+        },
+        {
+          "type": "bullet",
+          "text": "Address the review’s question",
+          "page": 2
+        },
+        {
+          "type": "bullet",
+          "text": "Have an appropriate study design (usually RCTs for papers evaluating interventions)",
+          "page": 2
+        }
+      ],
+      "supplementary": [],
+      "page": 2
+    },
+    {
+      "kind": "question",
+      "id": "3",
+      "number": 3,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "A",
+      "section_title": "Are the results of the review valid?",
+      "text": "Do you think all the important, relevant studies were included?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER WHETHER:",
+      "guidance": [
+        {
+          "type": "bullet",
+          "text": "Which bibliographic databases were used",
+          "page": 2
+        },
+        {
+          "type": "bullet",
+          "text": "Follow up from reference lists",
+          "page": 2
+        },
+        {
+          "type": "bullet",
+          "text": "Personal contact with experts",
+          "page": 2
+        },
+        {
+          "type": "bullet",
+          "text": "Unpublished as well as published studies",
+          "page": 2
+        },
+        {
+          "type": "bullet",
+          "text": "Non-English language studies",
+          "page": 2
+        }
+      ],
+      "supplementary": [],
+      "page": 2
+    },
+    {
+      "kind": "question",
+      "id": "4",
+      "number": 4,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "A",
+      "section_title": "Are the results of the review valid?",
+      "text": "Did the review’s authors do enough to assess quality of the included studies?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER WHETHER:",
+      "guidance": [
+        {
+          "type": "text",
+          "text": "The authors need to consider the rigour of the studies they have identified. Lack of rigour may affect the studies’ results (“All that glisters is not gold” Merchant of Venice – Act II Scene 7)",
+          "page": 3
+        }
+      ],
+      "supplementary": [],
+      "page": 2
+    },
+    {
+      "kind": "question",
+      "id": "5",
+      "number": 5,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "A",
+      "section_title": "Are the results of the review valid?",
+      "text": "If the results of the review have been combined, was it reasonable to do so?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER WHETHER:",
+      "guidance": [
+        {
+          "type": "bullet",
+          "text": "Results were similar from study to study",
+          "page": 3
+        },
+        {
+          "type": "bullet",
+          "text": "Results of all the included studies are clearly displayed",
+          "page": 3
+        },
+        {
+          "type": "bullet",
+          "text": "Results of different studies are similar",
+          "page": 3
+        },
+        {
+          "type": "bullet",
+          "text": "Reasons for any variations in results are discussed",
+          "page": 3
+        }
+      ],
+      "supplementary": [],
+      "page": 3
+    },
+    {
+      "kind": "section",
+      "letter": "B",
+      "title": "What are the results?",
+      "page": 3
+    },
+    {
+      "kind": "question",
+      "id": "6",
+      "number": 6,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "B",
+      "section_title": "What are the results?",
+      "text": "What are the overall results of the review?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER WHETHER:",
+      "guidance": [
+        {
+          "type": "bullet",
+          "text": "If you are clear about the review’s ‘bottom line’ results",
+          "page": 3
+        },
+        {
+          "type": "bullet",
+          "text": "What these are (numerically if appropriate)",
+          "page": 3
+        },
+        {
+          "type": "bullet",
+          "text": "How were the results expressed (NNT, odds ratio etc.)",
+          "page": 3
+        }
+      ],
+      "supplementary": [],
+      "page": 3
+    },
+    {
+      "kind": "question",
+      "id": "7",
+      "number": 7,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "B",
+      "section_title": "What are the results?",
+      "text": "How precise are the results?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER WHETHER:",
+      "guidance": [
+        {
+          "type": "text",
+          "text": "Look at the confidence intervals, if given",
+          "page": 3
+        }
+      ],
+      "supplementary": [],
+      "page": 3
+    },
+    {
+      "kind": "section",
+      "letter": "C",
+      "title": "Will the results help locally?",
+      "page": 3
+    },
+    {
+      "kind": "question",
+      "id": "8",
+      "number": 8,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "C",
+      "section_title": "Will the results help locally?",
+      "text": "Can the results be applied to the local population?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER WHETHER:",
+      "guidance": [
+        {
+          "type": "bullet",
+          "text": "The patients covered by the review could be sufficiently different to your population to cause concern",
+          "page": 4
+        },
+        {
+          "type": "bullet",
+          "text": "Your local setting is likely to differ much from that of the review",
+          "page": 4
+        }
+      ],
+      "supplementary": [],
+      "page": 4
+    },
+    {
+      "kind": "question",
+      "id": "9",
+      "number": 9,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "C",
+      "section_title": "Will the results help locally?",
+      "text": "Were all important outcomes considered?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER WHETHER:",
+      "guidance": [
+        {
+          "type": "bullet",
+          "text": "There is other information you would like to have seen",
+          "page": 4
+        }
+      ],
+      "supplementary": [],
+      "page": 4
+    },
+    {
+      "kind": "question",
+      "id": "10",
+      "number": 10,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "C",
+      "section_title": "Will the results help locally?",
+      "text": "Are the benefits worth the harms and costs?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER WHETHER:",
+      "guidance": [
+        {
+          "type": "bullet",
+          "text": "Even if this is not addressed by the review, what do you think?",
+          "page": 4
+        }
+      ],
+      "supplementary": [],
+      "page": 4
+    }
+  ],
+  "unparsed": [],
+  "validation": {
+    "status": "passed",
+    "errors": [],
+    "warnings": [],
+    "per_question": {
+      "1": "verified",
+      "2": "verified",
+      "3": "verified",
+      "4": "verified",
+      "5": "verified",
+      "6": "verified",
+      "7": "verified",
+      "8": "verified",
+      "9": "verified",
+      "10": "verified"
+    },
+    "stats": {
+      "sections": 3,
+      "questions_total": 10,
+      "questions_answerable": 10,
+      "questions_with_guidance": 10,
+      "notes": 0,
+      "strings_verified_independent": 50,
+      "strings_verified_primary_only": 0,
+      "response_box_groups_in_pdf": 10
+    }
+  }
+}

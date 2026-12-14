@@ -1,0 +1,49 @@
+{% extends "appraisal/base.html" %}{% load appraisal_extras %}
+{% block body %}
+<main class="wrap">
+  <section class="hero hero--solo">
+    <form class="panel" method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      <div class="panel__head"><h2>New appraisal</h2><span class="muted small">PDF · up to {{ max_mb }} MB</span></div>
+      <label class="drop" data-drop>
+        <input type="file" name="publication" accept="application/pdf,.pdf" required>
+        <span class="drop__title">Place the publication here</span>
+        <span class="muted small">or click to choose a PDF file</span>
+        <span class="drop__file" data-drop-file></span>
+      </label>
+      <label class="field" for="design_key">Study design</label>
+      <select id="design_key" name="design_key">
+        <option value="">Identify automatically (recommended)</option>
+        {% for d in designs %}<option value="{{ d.design_key }}">{{ d.label }}</option>{% endfor %}
+      </select>
+      <div class="actions">
+        <button class="btn btn--accent" type="submit" {% if not designs %}disabled{% endif %}>Begin appraisal</button>
+        <span class="muted small">{{ designs|length }} CASP checklist{{ designs|length|pluralize }} available</span>
+      </div>
+      {% if not designs %}<p class="attn">No checklists are loaded. Run <code>python manage.py load_casp</code>.</p>{% endif %}
+    </form>
+  </section>
+
+  <div class="section-title"><h2>Appraisal register</h2><span class="muted small">{{ appraisals|length }} record{{ appraisals|length|pluralize }}</span></div>
+  {% if appraisals %}
+  <table class="ledger">
+    <thead><tr><th>Publication</th><th>Study design</th><th class="r">Score</th><th>Analysis</th><th>Review</th><th>Created</th></tr></thead>
+    <tbody>
+    {% for a in appraisals %}
+      <tr>
+        <td><a class="ledger__title" href="{% url 'appraisal' a.pk 'overview' %}">{{ a.publication.display_title|truncatechars:120 }}</a>
+          <span class="muted small">{{ a.publication.authors_short }}{% if a.publication.journal %} · {{ a.publication.journal }}{% endif %}{% if a.publication.year %} · {{ a.publication.year }}{% endif %}</span></td>
+        <td>{{ a.checklist.design_label|default:"—" }}</td>
+        <td class="r"><span class="score-n tnum">{{ a.overall.score|num }}</span></td>
+        <td>{% if a.status == 'ready' %}<span class="tag tag--plain">Complete</span>{% elif a.status == 'failed' %}<span class="tag tag--failed">Failed</span>{% elif a.status == 'needs_design' %}<span class="tag tag--ai">Confirm design</span>{% else %}<span class="tag tag--in_review">Analysing</span>{% endif %}</td>
+        <td><span class="tag tag--{{ a.review_status }}">{{ a.get_review_status_display }}</span></td>
+        <td class="muted small tnum">{{ a.created_at|date:"d M Y, H:i" }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p class="muted">No publications have been appraised yet.</p>
+  {% endif %}
+</main>
+{% endblock %}

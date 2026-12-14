@@ -1,0 +1,20 @@
+{% load appraisal_extras %}
+<div class="tabhead">
+  <div><h2>Structured study summary</h2><p>What the publication reports, in ten fixed fields. This section describes the study; it does not judge it.</p></div>
+  {% if not appraisal.is_approved %}<form method="post" action="{% url 'regenerate_part' appraisal.pk 'summary' %}" data-confirm="Regenerate the whole summary? Reviewer edits to the summary will be replaced.">{% csrf_token %}<button class="btn btn--ghost btn--sm">Regenerate summary</button></form>{% endif %}
+</div>
+{% for f in report.summary %}
+<article id="f-{{ f.key }}" style="display:grid;grid-template-columns:230px 1fr;gap:32px;padding:22px 0;border-bottom:1px solid var(--rule)">
+  <div><span class="q__no">{{ forloop.counter|stringformat:"02d" }}</span><h3 style="font-size:1.12rem;margin-top:4px">{{ f.label }}</h3>
+    {% if not f.reported %}<span class="tag tag--plain" style="margin-top:8px">Not reported</span>{% endif %}
+    {% if f.note %}<p class="small muted" style="margin-top:8px">{{ f.note }}</p>{% endif %}</div>
+  <div>
+    <p class="prose">{{ f.text|default:"Not generated." }}</p>
+    {% evidence_list f.evidence appraisal.pk "No quotation accompanies this field." %}
+    {% if not appraisal.is_approved %}<details class="edit"><summary>Edit this field</summary>
+      <form method="post" action="{% url 'edit_text' appraisal.pk 'summary' f.key %}">{% csrf_token %}
+        <textarea name="text" aria-label="{{ f.label }}">{{ f.text }}</textarea>
+        <div class="actions"><button class="btn btn--sm">Save as human-edited</button></div></form></details>{% endif %}
+  </div>
+</article>
+{% empty %}<p class="muted">The summary has not been generated.</p>{% endfor %}

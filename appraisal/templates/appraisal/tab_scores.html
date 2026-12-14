@@ -1,0 +1,96 @@
+{% load appraisal_extras %}
+<div class="tabhead">
+  <div><h2>Section scores</h2>
+    <p>The application's own publication-quality assessment, separate from CASP. Each criterion is rated from quoted evidence and the
+      number is computed from the ratings. <a href="{% url 'scoring_method' %}?design={{ appraisal.checklist.design_key }}">Criteria and weights</a>.</p></div>
+  {% if not appraisal.is_approved %}<form method="post" action="{% url 'regenerate_part' appraisal.pk 'scoring' %}" data-confirm="Regenerate all section scores? All reviewer edits to scores will be replaced.">{% csrf_token %}<button class="btn btn--ghost btn--sm">Regenerate all scores</button></form>{% endif %}
+</div>
+
+<div class="scoreboard">
+  <div class="gauge">
+    <svg viewBox="0 0 120 120" role="img" aria-label="Overall publication score {{ report.overall.score|num }} out of 100">
+      <circle cx="60" cy="60" r="50" fill="none" stroke="#ebe7dd" stroke-width="7"/>
+      <circle cx="60" cy="60" r="50" fill="none" stroke="{{ report.overall.score|score_colour }}" stroke-width="7" pathLength="100"
+              stroke-dasharray="{{ report.overall.score|dash }} 100" transform="rotate(-90 60 60)"/>
+      <text x="60" y="66" text-anchor="middle" class="gauge__n">{{ report.overall.score|num }}</text>
+      <text x="60" y="84" text-anchor="middle" class="gauge__l">out of 100</text>
+    </svg>
+    <div class="eyebrow" style="color: {{ report.overall.score|score_colour }}">{{ report.overall.band|default:"Not scored" }}</div>
+    <p class="small muted" style="margin:8px 0 0">Overall publication score{% if report.overall.human_adjusted %}<br>includes reviewer adjustments{% endif %}</p>
+  </div>
+  <div style="padding:22px 26px">
+    <table class="ledger">
+      <thead><tr><th>Section</th><th style="width:26%">Score</th><th class="r">Weight</th><th class="r">Normalised</th><th class="r">Contribution</th></tr></thead>
+      <tbody>{% for s in report.scores %}
+        <tr><td><a href="#s-{{ s.key }}" style="color:inherit"><b>{{ s.label }}</b></a>{% if s.excluded_reason %}<br><span class="small muted">{{ s.excluded_reason }}</span>{% endif %}</td>
+          <td>{% if s.applicable and s.score is not None %}<div style="display:flex;gap:10px;align-items:center"><div class="meter" style="flex:1"><i style="width:{{ s.score }}%;background:{{ s.score|score_colour }}"></i></div><span class="tnum" style="width:34px;text-align:right">{{ s.score|num }}</span></div>{% else %}<div class="meter meter--na"></div>{% endif %}</td>
+          <td class="r tnum">{{ s.weight|num }}</td><td class="r tnum">{% if s.normalised_weight is not None %}{{ s.normalised_weight|num }}%{% else %}—{% endif %}</td>
+          <td class="r tnum"><b>{{ s.contribution|num }}</b></td></tr>{% endfor %}
+      </tbody>
+      <tfoot><tr><td>Overall publication score</td><td></td><td></td><td class="r">100%</td><td class="r tnum">{{ report.overall.score|num }}</td></tr></tfoot>
+    </table>
+    <p class="small muted" style="margin-top:12px">{{ report.overall.formula }}</p>
+    {% if report.overall.strongest_labels %}<p class="small"><b>Strongest:</b> {{ report.overall.strongest_labels|join:", " }} · <b>Weakest:</b> {{ report.overall.weakest_labels|join:", " }}</p>{% endif %}
+    {% if report.synthesis.score_justification %}<p class="small prose">{{ report.synthesis.score_justification }}</p>{% endif %}
+  </div>
+</div>
+
+<h3 class="sub">Section detail</h3>
+{% for s in report.scores %}
+<details class="sec-card" id="s-{{ s.key }}">
+  <summary>
+    <div><span class="q__no">{{ forloop.counter|stringformat:"02d" }}</span><h3>{{ s.label }}</h3></div>
+    {% if s.applicable and s.score is not None %}<div class="meter"><i style="width:{{ s.score }}%;background:{{ s.score|score_colour }}"></i></div>{% else %}<div class="meter meter--na"></div>{% endif %}
+    <span class="score-n tnum">{% if not s.applicable %}N/A{% else %}{{ s.score|num }}{% endif %}</span>
+    <span class="tagcell"><span class="tag tag--{{ s.provenance }}">{{ s.provenance_label }}</span></span>
+  </summary>
+  <div class="sec-card__body">
+    {% if s.attention %}<p class="attn">{{ s.attention }}</p>{% endif %}
+    {% if not s.applicable %}
+      <p><b>Not applicable.</b> {{ s.not_applicable_reason }} This section is excluded from the overall score and is not penalised.</p>
+    {% else %}
+      <div class="cols" style="grid-template-columns:1.5fr 1fr">
+        <div><label class="field" style="margin-top:0">Why this score</label><p class="prose">{{ s.explanation }}</p>
+          <p class="small muted">{{ s.calculation }}</p></div>
+        <div><label class="field" style="margin-top:0">Methodology versus reporting</label>
+          <p class="small"><b class="tnum">{{ s.methodology_score|num }}</b> methodology · <b class="tnum">{{ s.reporting_score|num }}</b> reporting</p>
+          <p class="small">{{ s.methodology_vs_reporting }}</p></div>
+      </div>
+      <table class="ledger crit" style="margin-top:14px">
+        <thead><tr><th>Predefined criterion</th><th>Rating</th><th>Justification and evidence</th></tr></thead>
+        <tbody>{% for c in s.criteria %}<tr>
+          <td>{{ c.text }}<br><span class="kind">{{ c.kind }}</span></td>
+          <td><span class="rate rate--{{ c.effective_rating }}">{{ c.rating_label }}</span>{% if c.deficit %}<br><span class="kind">{{ c.deficit }} gap</span>{% endif %}</td>
+          <td>{{ c.justification }}{% evidence_list c.evidence appraisal.pk %}</td></tr>{% endfor %}</tbody>
+      </table>
+      {% for f in s.flags %}<p class="flagnote">{{ f }}</p>{% endfor %}
+      <div class="lists">
+        <div><h4>Strengths</h4><ul>{% for x in s.strengths %}<li>{{ x }}</li>{% empty %}<li class="muted">None identified</li>{% endfor %}</ul></div>
+        <div><h4>Weaknesses</h4><ul>{% for x in s.weaknesses %}<li>{{ x }}</li>{% empty %}<li class="muted">None identified</li>{% endfor %}</ul></div>
+        <div><h4>Missing or insufficient information</h4><ul>{% for x in s.missing_information %}<li>{{ x }}</li>{% empty %}<li class="muted">None identified</li>{% endfor %}</ul></div>
+        <div><h4>Recommendations for improvement</h4><ul>{% for x in s.recommendations %}<li>{{ x }}</li>{% empty %}<li class="muted">None</li>{% endfor %}</ul></div>
+      </div>
+    {% endif %}
+    {% if s.reviewer_note %}<p class="small" style="margin-top:12px"><b>Reviewer note{% if s.reviewed_by %} ({{ s.reviewed_by }}){% endif %}:</b> {{ s.reviewer_note }}{% if s.ai_score is not None and s.ai_score != s.score %} · AI-derived score was {{ s.ai_score|num }}{% endif %}</p>{% endif %}
+    {% if s.deep_analysis %}<details class="more" open><summary>Deeper analysis (AI)</summary><div class="deep">{{ s.deep_analysis }}</div>{% evidence_list s.deep_evidence appraisal.pk %}</details>{% endif %}
+
+    {% if not appraisal.is_approved %}
+    <details class="edit"><summary>Review or edit this score</summary>
+      <form method="post" action="{% url 'score_update' appraisal.pk s.id %}">{% csrf_token %}
+        <div style="display:grid;grid-template-columns:140px 200px 1fr;gap:18px">
+          <div><label class="field" for="sc-{{ s.id }}">Score (0–100)</label><input id="sc-{{ s.id }}" type="number" name="score" min="0" max="100" step="0.5" value="{{ s.score|default_if_none:'' }}"></div>
+          <div><label class="field" for="ap-{{ s.id }}">Applicability</label><select id="ap-{{ s.id }}" name="applicable"><option value="1" {% if s.applicable %}selected{% endif %}>Applicable</option><option value="0" {% if not s.applicable %}selected{% endif %}>Not applicable</option></select></div>
+          <div><label class="field" for="sn-{{ s.id }}">Reviewer note (required when changing)</label><input id="sn-{{ s.id }}" type="text" name="reviewer_note" value="{{ s.reviewer_note }}"></div>
+        </div>
+        <div class="actions"><button class="btn btn--sm" name="action" value="save">Save review</button>
+          {% if s.provenance != 'ai' %}<button class="btn btn--ghost btn--sm" name="action" value="reset">Restore AI-derived score</button>{% endif %}
+          <span class="small muted">The overall score is recalculated immediately.</span></div>
+      </form>
+    </details>
+    <div class="inline-forms">
+      <form method="post" action="{% url 'score_update' appraisal.pk s.id %}">{% csrf_token %}<button class="btn btn--ghost btn--sm" name="action" value="deep">Request deeper analysis</button></form>
+      <form method="post" action="{% url 'score_update' appraisal.pk s.id %}">{% csrf_token %}<button class="btn btn--ghost btn--sm" name="action" value="regenerate" data-confirm="Regenerate this section's assessment? Any reviewer edit to it will be replaced.">Regenerate section</button></form>
+    </div>{% endif %}
+  </div>
+</details>
+{% endfor %}

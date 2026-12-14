@@ -1,0 +1,533 @@
+{
+  "schema": "casp-checklist/1",
+  "extractor_version": "1.0",
+  "design_key": "rct",
+  "design_label": "Randomised Controlled Trial",
+  "name": "CASP Checklist: For Randomised Controlled Trials (RCTs)",
+  "version": "2024",
+  "citation_year": "2024",
+  "citation_example": "Critical Appraisal Skills Programme (2024). CASP (insert name of checklist i.e. randomised controlled trials (RCTs) Checklist.) [online] Available at: insert URL. Accessed: insert date accessed.",
+  "licence": "©CASP this work is licensed under the Creative Commons Attribution – Non-Commercial- Share A like. To view a copy of this licence, visit https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "attribution_note": "",
+  "preamble": "During critical appraisal, never make assumptions about what the researchers have done. If it is not possible to tell, use the “Can’t tell” response box. If you can’t tell, at best it means the researchers have not been explicit or transparent, but at worst it could mean the researchers have not undertaken a particular task or process. Once you’ve finished the critical appraisal, if there are a large number of “Can’t tell” responses, consider whether the findings of the study are trustworthy and interpret the results with caution.",
+  "source": {
+    "publisher": "Critical Appraisal Skills Programme (CASP)",
+    "file": "CASP-checklist-randomised-controlled-trials-RCT-2024.pdf",
+    "sha256": "0f2372d61307658df84db903f88e47e27fc9f32ed5ac2dba09d933c589f3c628",
+    "page_count": 6,
+    "pdf_created": "20241021",
+    "pdf_title": ""
+  },
+  "items": [
+    {
+      "kind": "section",
+      "letter": "A",
+      "title": "Is the basic study design valid for a randomised controlled trial?",
+      "page": 2
+    },
+    {
+      "kind": "question",
+      "id": "1",
+      "number": 1,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "A",
+      "section_title": "Is the basic study design valid for a randomised controlled trial?",
+      "text": "Did the study address a clearly formulated research question?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "text",
+          "text": "Was the study designed to assess the outcomes of an intervention?",
+          "page": 2
+        },
+        {
+          "type": "text",
+          "text": "Is the research question ‘formulated’ in terms of:",
+          "page": 2
+        },
+        {
+          "type": "bullet",
+          "text": "Population studied",
+          "page": 2
+        },
+        {
+          "type": "bullet",
+          "text": "Intervention given",
+          "page": 2
+        },
+        {
+          "type": "bullet",
+          "text": "Comparator chosen",
+          "page": 2
+        },
+        {
+          "type": "bullet",
+          "text": "Outcomes measured?",
+          "page": 2
+        }
+      ],
+      "supplementary": [],
+      "page": 2
+    },
+    {
+      "kind": "question",
+      "id": "2",
+      "number": 2,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "A",
+      "section_title": "Is the basic study design valid for a randomised controlled trial?",
+      "text": "Was the assignment of participants to interventions randomised?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "bullet",
+          "text": "How was randomisation carried out? Was the method appropriate?",
+          "page": 2
+        },
+        {
+          "type": "bullet",
+          "text": "Was randomisation sufficient to eliminate systematic bias?",
+          "page": 2
+        },
+        {
+          "type": "bullet",
+          "text": "Was the allocation sequence concealed from investigators and participants?",
+          "page": 2
+        }
+      ],
+      "supplementary": [],
+      "page": 2
+    },
+    {
+      "kind": "question",
+      "id": "3",
+      "number": 3,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "A",
+      "section_title": "Is the basic study design valid for a randomised controlled trial?",
+      "text": "Were all participants who entered the study accounted for at its conclusion?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "bullet",
+          "text": "Were losses to follow-up and exclusions after randomisation accounted for?",
+          "page": 2
+        },
+        {
+          "type": "bullet",
+          "text": "Were participants analysed in the study groups to which they were randomised (intention-to-treat analysis)?",
+          "page": 2
+        },
+        {
+          "type": "bullet",
+          "text": "Was the study stopped early? If so, what was the reason?",
+          "page": 2
+        }
+      ],
+      "supplementary": [],
+      "page": 2
+    },
+    {
+      "kind": "section",
+      "letter": "B",
+      "title": "Was the study methodologically sound?",
+      "page": 2
+    },
+    {
+      "kind": "question",
+      "id": "4a",
+      "number": 4,
+      "sub_id": "a",
+      "parent_id": "4",
+      "section_letter": "B",
+      "section_title": "Was the study methodologically sound?",
+      "text": "Were the participants ‘blind’ to intervention they were given?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "",
+      "guidance": [],
+      "supplementary": [],
+      "page": 2
+    },
+    {
+      "kind": "question",
+      "id": "4b",
+      "number": 4,
+      "sub_id": "b",
+      "parent_id": "4",
+      "section_letter": "B",
+      "section_title": "Was the study methodologically sound?",
+      "text": "Were the investigators ‘blind’ to the intervention they were giving to participants?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "",
+      "guidance": [],
+      "supplementary": [],
+      "page": 3
+    },
+    {
+      "kind": "question",
+      "id": "4c",
+      "number": 4,
+      "sub_id": "c",
+      "parent_id": "4",
+      "section_letter": "B",
+      "section_title": "Was the study methodologically sound?",
+      "text": "Were the people assessing/analysing outcome/s ‘blinded’?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "",
+      "guidance": [],
+      "supplementary": [],
+      "page": 3
+    },
+    {
+      "kind": "question",
+      "id": "5",
+      "number": 5,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "B",
+      "section_title": "Was the study methodologically sound?",
+      "text": "Were the study groups similar at the start of the randomised controlled trial?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "bullet",
+          "text": "Were the baseline characteristics of each study group (e.g. age, sex, socio-economic group) clearly set out?",
+          "page": 3
+        },
+        {
+          "type": "bullet",
+          "text": "Were there any differences between the study groups that could affect the outcome/s?",
+          "page": 3
+        }
+      ],
+      "supplementary": [],
+      "page": 3
+    },
+    {
+      "kind": "question",
+      "id": "6",
+      "number": 6,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "B",
+      "section_title": "Was the study methodologically sound?",
+      "text": "Apart from the experimental intervention, did each study group receive the same level of care (that is, were they treated equally)?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "bullet",
+          "text": "Was there a clearly defined study protocol?",
+          "page": 3
+        },
+        {
+          "type": "bullet",
+          "text": "If any additional interventions were given (e.g. tests or treatments), were they similar between the study groups?",
+          "page": 3
+        },
+        {
+          "type": "bullet",
+          "text": "Were the follow-up intervals the same for each study group?",
+          "page": 3
+        }
+      ],
+      "supplementary": [],
+      "page": 3
+    },
+    {
+      "kind": "section",
+      "letter": "C",
+      "title": "What are the results?",
+      "page": 3
+    },
+    {
+      "kind": "question",
+      "id": "7",
+      "number": 7,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "C",
+      "section_title": "What are the results?",
+      "text": "Were the effects of intervention reported comprehensively?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "bullet",
+          "text": "Was a power calculation undertaken?",
+          "page": 3
+        },
+        {
+          "type": "bullet",
+          "text": "What outcomes were measured, and were they clearly specified?",
+          "page": 3
+        },
+        {
+          "type": "bullet",
+          "text": "How were the results expressed? For binary outcomes, were relative and absolute effects reported?",
+          "page": 4
+        },
+        {
+          "type": "bullet",
+          "text": "Were the results reported for each outcome in each study group at each follow-up interval?",
+          "page": 4
+        },
+        {
+          "type": "bullet",
+          "text": "Was there any missing or incomplete data?",
+          "page": 4
+        },
+        {
+          "type": "bullet",
+          "text": "Was there differential drop-out between the study groups that could affect the results?",
+          "page": 4
+        },
+        {
+          "type": "bullet",
+          "text": "Were potential sources of bias identified?",
+          "page": 4
+        },
+        {
+          "type": "bullet",
+          "text": "Which statistical tests were used?",
+          "page": 4
+        },
+        {
+          "type": "bullet",
+          "text": "Were p values reported?",
+          "page": 4
+        }
+      ],
+      "supplementary": [],
+      "page": 3
+    },
+    {
+      "kind": "question",
+      "id": "8",
+      "number": 8,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "C",
+      "section_title": "What are the results?",
+      "text": "Was the precision of the estimate of the intervention or treatment effect reported?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "bullet",
+          "text": "Were confidence intervals (CIs) reported?",
+          "page": 4
+        }
+      ],
+      "supplementary": [],
+      "page": 4
+    },
+    {
+      "kind": "question",
+      "id": "9",
+      "number": 9,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "C",
+      "section_title": "What are the results?",
+      "text": "Do the benefits of the experimental intervention outweigh the harms and costs?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "bullet",
+          "text": "What was the size of the intervention or treatment effect?",
+          "page": 4
+        },
+        {
+          "type": "bullet",
+          "text": "Were harms or unintended effects reported for each study group?",
+          "page": 4
+        },
+        {
+          "type": "bullet",
+          "text": "Was a cost-effectiveness analysis undertaken? (Cost-effectiveness analysis allows a comparison to be made between different interventions used in the care of the same condition or problem.)",
+          "page": 4
+        }
+      ],
+      "supplementary": [],
+      "page": 4
+    },
+    {
+      "kind": "section",
+      "letter": "D",
+      "title": "Will the results help locally?",
+      "page": 4
+    },
+    {
+      "kind": "question",
+      "id": "10",
+      "number": 10,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "D",
+      "section_title": "Will the results help locally?",
+      "text": "Can the results be applied to your local population/in your context?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "bullet",
+          "text": "Are the study participants similar to the people in your care?",
+          "page": 4
+        },
+        {
+          "type": "bullet",
+          "text": "Would any differences between your population and the study participants alter the outcomes reported in the study?",
+          "page": 4
+        },
+        {
+          "type": "bullet",
+          "text": "Are the outcomes important to your population?",
+          "page": 4
+        },
+        {
+          "type": "bullet",
+          "text": "Are there any outcomes you would have wanted information on that have not been studied or reported?",
+          "page": 5
+        },
+        {
+          "type": "bullet",
+          "text": "Are there any limitations of the study that would affect your decision?",
+          "page": 5
+        }
+      ],
+      "supplementary": [],
+      "page": 4
+    },
+    {
+      "kind": "question",
+      "id": "11",
+      "number": 11,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "D",
+      "section_title": "Will the results help locally?",
+      "text": "Would the experimental intervention provide greater value to the people in your care than any of the existing interventions?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "bullet",
+          "text": "What resources are needed to introduce this intervention taking into account time, finances, and skills development or training needs?",
+          "page": 5
+        },
+        {
+          "type": "bullet",
+          "text": "Are you able to disinvest resources in one or more existing interventions in order to be able to re-invest in the new intervention?",
+          "page": 5
+        }
+      ],
+      "supplementary": [],
+      "page": 5
+    }
+  ],
+  "unparsed": [],
+  "validation": {
+    "status": "passed",
+    "errors": [],
+    "warnings": [],
+    "per_question": {
+      "1": "verified_primary_only",
+      "2": "verified_primary_only",
+      "3": "verified_primary_only",
+      "4a": "verified_primary_only",
+      "4b": "verified_primary_only",
+      "4c": "verified_primary_only",
+      "5": "verified_primary_only",
+      "6": "verified_primary_only",
+      "7": "verified_primary_only",
+      "8": "verified_primary_only",
+      "9": "verified_primary_only",
+      "10": "verified_primary_only",
+      "11": "verified_primary_only"
+    },
+    "stats": {
+      "sections": 4,
+      "questions_total": 13,
+      "questions_answerable": 13,
+      "questions_with_guidance": 10,
+      "notes": 0,
+      "strings_verified_independent": 51,
+      "strings_verified_primary_only": 13,
+      "response_box_groups_in_pdf": 13
+    }
+  }
+}

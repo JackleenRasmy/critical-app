@@ -1,0 +1,66 @@
+{% extends "appraisal/base.html" %}{% load appraisal_extras %}
+{% block title %}{{ checklist.name }} — {{ app_name }}{% endblock %}
+{% block body %}
+<main class="wrap" style="padding-top:40px">
+  <p class="small"><a href="{% url 'library' %}">← Checklist library</a></p>
+  <div class="tabhead"><div><span class="eyebrow">{{ checklist.design_label }} · version {{ checklist.version }}</span>
+    <h2>{{ checklist.name }}</h2><p>Original CASP wording, reproduced from <b>{{ checklist.source_file }}</b>.</p></div>
+    <div>{% if checklist.is_active %}<span class="tag tag--approved">Active</span>{% else %}<span class="tag tag--plain">Inactive</span>{% endif %}</div></div>
+
+  <div class="cols">
+    <dl class="facts">
+      <dt>Publisher</dt><dd>{{ checklist.publisher }}</dd>
+      <dt>Study design</dt><dd>{{ checklist.design_label }} <span class="muted">({{ checklist.design_key }})</span></dd>
+      <dt>Version</dt><dd>{{ checklist.version }}{% if checklist.citation_year %} · cited by CASP as ({{ checklist.citation_year }}){% endif %}{% if checklist.source_pdf_created %} · PDF created {{ checklist.source_pdf_created|slice:":4" }}-{{ checklist.source_pdf_created|slice:"4:6" }}-{{ checklist.source_pdf_created|slice:"6:8" }}{% endif %}</dd>
+      <dt>Source</dt><dd>{{ checklist.source_file }} · {{ checklist.source_page_count }} pages<br><span class="muted small" style="font-family:var(--mono)">sha256 {{ checklist.source_sha256|slice:":24" }}…</span></dd>
+      <dt>Licence</dt><dd class="small">{{ checklist.licence|default:"—" }}</dd>
+      {% if checklist.attribution_note %}<dt>Attribution</dt><dd class="small">{{ checklist.attribution_note }}</dd>{% endif %}
+      <dt>In use</dt><dd>{{ used_by }} appraisal{{ used_by|pluralize }}</dd>
+    </dl>
+    <div>
+      <h3 class="sub" style="margin-top:0">Validation against the PDF</h3>
+      {% with v=checklist.validation_report s=checklist.validation_report.stats %}
+      <p>{% if checklist.validation_status == 'passed' %}<span class="tag tag--human_edited">Passed</span>{% else %}<span class="tag tag--failed">{{ checklist.validation_status }}</span>{% endif %}
+        <span class="small muted">&ensp;{{ s.sections }} sections · {{ s.questions_answerable }} answerable questions · {{ s.questions_with_guidance }} with guidance · {{ s.notes }} notes</span></p>
+      <p class="small">{{ s.strings_verified_independent }} text strings were matched verbatim by a second, independent PDF reader{% if s.strings_verified_primary_only %}; {{ s.strings_verified_primary_only }} could only be matched by the primary reader (layout differences between readers){% endif %}.
+        A coverage walk confirmed that no checklist text in the PDF was left out, and the {{ s.response_box_groups_in_pdf }} printed response-box groups equal the number of questions carrying response options.</p>
+      {% for e in v.errors %}<p class="attn">{{ e }}</p>{% endfor %}
+      {% for w in v.warnings %}<p class="flagnote">{{ w }}</p>{% endfor %}
+      {% endwith %}
+      {% if user.is_staff %}
+      <div class="inline-forms">
+        {% if not checklist.is_active %}<form method="post" action="{% url 'library_action' checklist.pk %}" data-confirm="Make this the active version for new appraisals of this study design?">{% csrf_token %}<button class="btn btn--sm" name="action" value="activate">Activate this version</button></form>
+        {% else %}<form method="post" action="{% url 'library_action' checklist.pk %}" data-confirm="Deactivate? New appraisals of this design will not be possible until a version is active.">{% csrf_token %}<button class="btn btn--ghost btn--sm" name="action" value="deactivate">Deactivate</button></form>{% endif %}
+        <form method="post" action="{% url 'library_action' checklist.pk %}">{% csrf_token %}<button class="btn btn--ghost btn--sm" name="action" value="revalidate">Re-validate against the PDF</button></form>
+      </div>
+      <form method="post" action="{% url 'library_action' checklist.pk %}">{% csrf_token %}
+        <label class="field" for="notes">Administrator notes</label><textarea id="notes" name="admin_notes" style="min-height:60px">{{ checklist.admin_notes }}</textarea>
+        <div class="actions" style="margin-top:6px"><button class="btn btn--ghost btn--sm" name="action" value="notes">Save notes</button></div></form>
+      {% elif checklist.admin_notes %}<p class="small"><b>Administrator notes:</b> {{ checklist.admin_notes }}</p>{% endif %}
+    </div>
+  </div>
+
+  {% if checklist.preamble %}<div class="lib-note"><b>Printed instruction.</b> {{ checklist.preamble }}</div>{% endif %}
+
+  {% for item in checklist.structure %}
+    {% if item.kind == 'section' %}
+      <div class="casp-sec"><b>{{ item.letter }}</b><h3>{{ item.title }}</h3></div>
+    {% elif item.kind == 'question' %}
+      <div class="lib-q">
+        <div><span class="lib-q__id">{% if item.id == 'final' %}—{% else %}{{ item.id }}{% endif %}</span><br><span class="muted small">p. {{ item.page }}</span></div>
+        <div>
+          <div class="q__text" style="margin-top:0">{{ item.text }}</div>
+          {% if not item.is_answerable %}<span class="tag tag--plain">Stem for the sub-questions below</span>
+          {% elif item.response_options %}<span class="small muted">Response options: {{ item.response_options|join:" · " }}</span>
+          {% else %}<span class="tag tag--plain">Open question — no response boxes printed</span>{% endif %}
+          {% if item.supplementary %}<p class="small muted" style="margin-top:6px">{{ item.supplementary|join:" · " }}</p>{% endif %}
+          {% if item.guidance %}<div class="q__guide" style="margin-top:10px"><span class="kind">{{ item.guidance_label }}</span>
+            {% for g in item.guidance %}{% if g.type == 'bullet' %}<ul><li>{{ g.text }}</li></ul>{% else %}<p>{{ g.text }}</p>{% endif %}{% endfor %}</div>{% endif %}
+        </div>
+      </div>
+    {% else %}
+      <div class="lib-note">{% for c in item.content %}{% if c.type == 'bullet' %}<ul style="margin:4px 0;padding-left:18px"><li>{{ c.text }}</li></ul>{% else %}<p style="margin:4px 0">{{ c.text }}</p>{% endif %}{% endfor %}</div>
+    {% endif %}
+  {% endfor %}
+</main>
+{% endblock %}

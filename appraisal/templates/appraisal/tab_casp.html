@@ -1,0 +1,64 @@
+{% load appraisal_extras %}
+<div class="tabhead">
+  <div><h2>CASP assessment</h2>
+    <p>{{ report.checklist.name }} · version {{ report.checklist.version }}. The left column reproduces the original checklist from the
+      database; the right column is the assessment. Select a quotation to see it on its page.</p></div>
+  {% if not appraisal.is_approved %}<form method="post" action="{% url 'regenerate_part' appraisal.pk 'casp' %}" data-confirm="Regenerate every checklist answer? All reviewer edits to CASP answers will be replaced by new AI answers.">{% csrf_token %}<button class="btn btn--ghost btn--sm">Regenerate all answers</button></form>{% endif %}
+</div>
+{% if report.checklist.preamble %}<p class="small muted prose">{{ report.checklist.preamble }}</p>{% endif %}
+{% if report.local_context %}<div class="notice notice--info"><b>Your population or setting:</b> {{ report.local_context }}</div>
+{% else %}<p class="small muted">No local population or setting was supplied, so questions about “your” patients or setting are answered Can't Tell unless the publication settles them.</p>{% endif %}
+
+{% for sec in report.casp.sections %}
+  <div class="casp-sec"><b>{{ sec.letter }}</b><h3>{{ sec.title }}</h3></div>
+  {% for it in sec.items %}
+  <article class="q" id="q-{{ it.id }}">
+    <div class="q__src">
+      <span class="q__no">{{ it.label }} · CASP original wording</span>
+      {% if it.parent_text %}<div class="q__parent">{{ it.parent_text }}</div>{% endif %}
+      <div class="q__text">{{ it.text }}</div>
+      {% if it.supplementary %}<p class="small muted">{{ it.supplementary|join:" · " }}</p>{% endif %}
+      {% if it.guidance %}<details class="q__guide" open><summary>{{ it.guidance_label|default:"Guidance" }}</summary>
+        {% for g in it.guidance %}{% if g.type == 'bullet' %}<ul><li>{{ g.text }}</li></ul>{% else %}<p>{{ g.text }}</p>{% endif %}{% endfor %}
+      </details>{% endif %}
+      {% if it.is_open %}<p class="small muted" style="margin-top:10px">The checklist prints no response boxes for this question; it is answered as a narrative.</p>{% endif %}
+    </div>
+    <div class="q__body">
+      <div class="q__top">
+        <span class="ans ans--{{ it.answer|answer_class }}">{{ it.answer|default:"Unanswered" }}</span>
+        <span><span class="tag tag--{{ it.provenance }}">{{ it.provenance_label }}</span>{% if it.reviewed_by %} <span class="small muted">{{ it.reviewed_by }}</span>{% endif %}</span>
+      </div>
+      {% if it.attention %}<p class="attn">{{ it.attention }}</p>{% endif %}
+      <p class="prose">{{ it.explanation }}</p>
+      {% if it.missing %}<p class="small"><b>Missing information:</b> {{ it.missing }}</p>{% endif %}
+      {% if it.modified and it.ai_answer and it.ai_answer != it.answer %}<p class="small muted">Original AI answer: {{ it.ai_answer }}</p>{% endif %}
+      {% if it.reviewer_note %}<p class="small"><b>Reviewer note:</b> {{ it.reviewer_note }}</p>{% endif %}
+      <label class="field" style="margin-top:16px">Supporting evidence</label>
+      {% evidence_list it.evidence appraisal.pk "No quotation supports this answer." %}
+      {% if it.deep_analysis %}<details class="more" open><summary>Deeper analysis (AI)</summary><div class="deep">{{ it.deep_analysis }}</div>{% evidence_list it.deep_evidence appraisal.pk %}</details>{% endif %}
+
+      {% if it.id and not appraisal.is_approved %}
+      <details class="edit"><summary>Review or edit this answer</summary>
+        <form method="post" action="{% url 'casp_update' appraisal.pk it.id %}">{% csrf_token %}
+          {% if not it.is_open %}<label class="field">Answer</label>
+          <div class="seg" role="radiogroup" aria-label="Answer">{% for a in answers %}<label><input type="radio" name="answer" value="{{ a }}" {% if a == it.answer %}checked{% endif %}><span>{{ a }}</span></label>{% endfor %}</div>{% endif %}
+          <label class="field" for="ex-{{ it.id }}">Explanation</label>
+          <textarea id="ex-{{ it.id }}" name="explanation">{{ it.explanation }}</textarea>
+          <label class="field" for="rn-{{ it.id }}">Reviewer note</label>
+          <input id="rn-{{ it.id }}" type="text" name="reviewer_note" value="{{ it.reviewer_note }}" placeholder="Why the answer was changed or confirmed">
+          <div class="actions">
+            <button class="btn btn--sm" name="action" value="save">Save review</button>
+            {% if it.provenance != 'ai' %}<button class="btn btn--ghost btn--sm" name="action" value="reset">Restore AI answer</button>{% endif %}
+            <span class="small muted">Saved unchanged = human-confirmed; changed = human-edited.</span>
+          </div>
+        </form>
+      </details>
+      <div class="inline-forms">
+        <form method="post" action="{% url 'casp_update' appraisal.pk it.id %}">{% csrf_token %}<button class="btn btn--ghost btn--sm" name="action" value="deep">Request deeper analysis</button></form>
+        <form method="post" action="{% url 'casp_update' appraisal.pk it.id %}">{% csrf_token %}<button class="btn btn--ghost btn--sm" name="action" value="regenerate" data-confirm="Regenerate this answer? Any reviewer edit to it will be replaced.">Regenerate answer</button></form>
+      </div>
+      {% endif %}
+    </div>
+  </article>
+  {% endfor %}
+{% endfor %}

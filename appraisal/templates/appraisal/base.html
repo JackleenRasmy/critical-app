@@ -1,0 +1,42 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ app_name }}{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'appraisal/app.css' %}">
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap masthead__in">
+    <a class="logo" href="{% url 'workspace' %}"><img src="{% static 'appraisal/img/clinmax-logo.png' %}" alt="ClinMax" width="141" height="30"></a>
+    <a class="brand" href="{% url 'workspace' %}">
+      <span class="brand__mark">Critical <em>Appraisal</em></span>
+      <span class="brand__sub">AI Assistant · Evidence Review</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="{% url 'workspace' %}" class="{% if nav == 'workspace' %}is-on{% endif %}">Workspace</a>
+      <a href="{% url 'library' %}" class="{% if nav == 'library' %}is-on{% endif %}">Checklist library</a>
+      <a href="{% url 'scoring_method' %}" class="{% if nav == 'scoring' %}is-on{% endif %}">Scoring method</a>
+    </nav>
+    <form class="who" method="post" action="{% url 'logout' %}">
+      {% csrf_token %}
+      <span>Signed in as <b>{{ reviewer_name }}</b></span>
+      {% if user.is_staff %}<a href="{% url 'admin:index' %}">Admin</a>{% endif %}
+      <button type="submit" class="btn btn--ghost btn--sm">Sign out</button>
+    </form>
+  </div>
+</header>
+
+<div class="wrap">
+  {% if llm_problem %}<div class="notice">{{ llm_problem }}</div>{% endif %}
+  {% for message in messages %}
+    <div class="notice notice--{{ message.tags }}" role="status">{{ message }}</div>
+  {% endfor %}
+</div>
+
+{% block body %}{% endblock %}
+
+<script src="{% static 'appraisal/app.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,434 @@
+{
+  "schema": "casp-checklist/1",
+  "extractor_version": "1.0",
+  "design_key": "economic_evaluation",
+  "design_label": "Economic Evaluation",
+  "name": "CASP Checklist: For economic evaluations",
+  "version": "2024",
+  "citation_year": "2024",
+  "citation_example": "Critical Appraisal Skills Programme (2024). CASP (insert name of checklist i.e. economic evaluation Checklist.) [online] Available at: insert URL. Accessed: insert date accessed.",
+  "licence": "©CASP this work is licensed under the Creative Commons Attribution – Non-Commercial- Share A like. To view a copy of this licence, visit https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "attribution_note": "",
+  "preamble": "During critical appraisal, never make assumptions about what the researchers have done. If it is not possible to tell, use the “Can’t tell” response box. If you can’t tell, at best it means the researchers have not been explicit or transparent, but at worst it could mean the researchers have not undertaken a particular task or process. Once you’ve finished the critical appraisal, if there are a large number of “Can’t tell” responses, consider whether the findings of the study are trustworthy and interpret the results with caution.",
+  "source": {
+    "publisher": "Critical Appraisal Skills Programme (CASP)",
+    "file": "CASP-checklist-economic-evaluation-2024.pdf",
+    "sha256": "0a6b8848c21c4beb131226f554e3d61e00d7c93835ef90a09179f98ef74714fc",
+    "page_count": 5,
+    "pdf_created": "20241021",
+    "pdf_title": ""
+  },
+  "items": [
+    {
+      "kind": "section",
+      "letter": "A",
+      "title": "Is the economic evaluation valid?",
+      "page": 2
+    },
+    {
+      "kind": "question",
+      "id": "1",
+      "number": 1,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "A",
+      "section_title": "Is the economic evaluation valid?",
+      "text": "Was a well-defined question posed?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "text",
+          "text": "Is it clear what the authors are trying to achieve",
+          "page": 2
+        },
+        {
+          "type": "bullet",
+          "text": "what is the perspective",
+          "page": 2
+        },
+        {
+          "type": "bullet",
+          "text": "how many options are compared",
+          "page": 2
+        },
+        {
+          "type": "bullet",
+          "text": "are both costs and consequences considered",
+          "page": 2
+        },
+        {
+          "type": "bullet",
+          "text": "what is the time horizon",
+          "page": 2
+        }
+      ],
+      "supplementary": [],
+      "page": 2
+    },
+    {
+      "kind": "question",
+      "id": "2",
+      "number": 2,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "A",
+      "section_title": "Is the economic evaluation valid?",
+      "text": "Was a comprehensive description of the competing alternatives given?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "text",
+          "text": "Is there a clear decision tree (or similar given):",
+          "page": 2
+        },
+        {
+          "type": "bullet",
+          "text": "can you tell who did what, to whom, where and how often",
+          "page": 2
+        }
+      ],
+      "supplementary": [],
+      "page": 2
+    },
+    {
+      "kind": "question",
+      "id": "3",
+      "number": 3,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "A",
+      "section_title": "Is the economic evaluation valid?",
+      "text": "Does the paper provide evidence that the programme would be effective?\n(i.e. would the programme do more good than harm?)",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "bullet",
+          "text": "if an RCT or systematic review was used; if not, consider how strong the evidence was (economic evaluations frequently have to integrate different types of knowledge stemming from different study designs)",
+          "page": 2
+        }
+      ],
+      "supplementary": [],
+      "page": 2
+    },
+    {
+      "kind": "question",
+      "id": "4",
+      "number": 4,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "A",
+      "section_title": "Is the economic evaluation valid?",
+      "text": "Were the effects of the intervention identified, measured and valued appropriately?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "bullet",
+          "text": "Effects can be measured in natural units (e.g. years of life) or more complex units (e.g. years adjusted for quality of life such as as QALYS) or monetary equivalents of the benefit gained (e.g. $)",
+          "page": 2
+        }
+      ],
+      "supplementary": [],
+      "page": 2
+    },
+    {
+      "kind": "section",
+      "letter": "B",
+      "title": "How were consequences and costs assessed and compared?",
+      "page": 3
+    },
+    {
+      "kind": "question",
+      "id": "5",
+      "number": 5,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "B",
+      "section_title": "How were consequences and costs assessed and compared?",
+      "text": "Were all important and relevant resources required, and health outcome costs for each alternative identified, measured in appropriate units and valued credibly?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "text",
+          "text": "Identified?",
+          "page": 3
+        },
+        {
+          "type": "bullet",
+          "text": "remember the perspective being taken",
+          "page": 3
+        },
+        {
+          "type": "bullet",
+          "text": "HINT: measured accurately?",
+          "page": 3
+        },
+        {
+          "type": "bullet",
+          "text": "appropriate units may be hours of nursing time, number of physician visits, years-of-life gained etc.",
+          "page": 3
+        },
+        {
+          "type": "bullet",
+          "text": "HINT: valued credibly?",
+          "page": 3
+        },
+        {
+          "type": "bullet",
+          "text": "are the values realistic",
+          "page": 3
+        },
+        {
+          "type": "bullet",
+          "text": "how have they been derived",
+          "page": 3
+        },
+        {
+          "type": "bullet",
+          "text": "have opportunity costs been considered",
+          "page": 3
+        }
+      ],
+      "supplementary": [],
+      "page": 3
+    },
+    {
+      "kind": "question",
+      "id": "6",
+      "number": 6,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "B",
+      "section_title": "How were consequences and costs assessed and compared?",
+      "text": "Were costs and consequences adjusted for different times at which they occurred (discounting)?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "",
+      "guidance": [],
+      "supplementary": [],
+      "page": 3
+    },
+    {
+      "kind": "question",
+      "id": "7",
+      "number": 7,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "B",
+      "section_title": "How were consequences and costs assessed and compared?",
+      "text": "What were the results of the evaluation?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "bullet",
+          "text": "what is the bottom line",
+          "page": 3
+        },
+        {
+          "type": "bullet",
+          "text": "what units were used (e.g. cost/life year gained, cost/QALY, net benefit)",
+          "page": 3
+        }
+      ],
+      "supplementary": [],
+      "page": 3
+    },
+    {
+      "kind": "question",
+      "id": "8",
+      "number": 8,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "B",
+      "section_title": "How were consequences and costs assessed and compared?",
+      "text": "Was an incremental analysis of the consequences and cost of alternatives performed?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "",
+      "guidance": [],
+      "supplementary": [],
+      "page": 3
+    },
+    {
+      "kind": "question",
+      "id": "9",
+      "number": 9,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "B",
+      "section_title": "How were consequences and costs assessed and compared?",
+      "text": "Was an adequate sensitivity analysis performed?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "bullet",
+          "text": "if all the main areas of uncertainty were considered by changing the estimate of the variable and",
+          "page": 4
+        },
+        {
+          "type": "bullet",
+          "text": "looking at how this would change the result of the economic evaluation",
+          "page": 4
+        }
+      ],
+      "supplementary": [],
+      "page": 4
+    },
+    {
+      "kind": "section",
+      "letter": "C",
+      "title": "Will the results help in purchasing for local people?",
+      "page": 4
+    },
+    {
+      "kind": "question",
+      "id": "10",
+      "number": 10,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "C",
+      "section_title": "Will the results help in purchasing for local people?",
+      "text": "Is the programme likely to be equally effective in your context or setting?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "bullet",
+          "text": "if the patients covered could be sufficiently different to your population to cause concern",
+          "page": 4
+        },
+        {
+          "type": "bullet",
+          "text": "If your local setting is likely to differ much",
+          "page": 4
+        }
+      ],
+      "supplementary": [],
+      "page": 4
+    },
+    {
+      "kind": "question",
+      "id": "11",
+      "number": 11,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "C",
+      "section_title": "Will the results help in purchasing for local people?",
+      "text": "Are the costs translatable to your setting?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "",
+      "guidance": [],
+      "supplementary": [],
+      "page": 4
+    },
+    {
+      "kind": "question",
+      "id": "12",
+      "number": 12,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "C",
+      "section_title": "Will the results help in purchasing for local people?",
+      "text": "Is it worth doing in your setting?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "",
+      "guidance": [],
+      "supplementary": [],
+      "page": 4
+    }
+  ],
+  "unparsed": [],
+  "validation": {
+    "status": "passed",
+    "errors": [],
+    "warnings": [],
+    "per_question": {
+      "1": "verified",
+      "2": "verified_primary_only",
+      "3": "verified_primary_only",
+      "4": "verified_primary_only",
+      "5": "verified_primary_only",
+      "6": "verified_primary_only",
+      "7": "verified",
+      "8": "verified_primary_only",
+      "9": "verified_primary_only",
+      "10": "verified_primary_only",
+      "11": "verified",
+      "12": "verified"
+    },
+    "stats": {
+      "sections": 3,
+      "questions_total": 12,
+      "questions_answerable": 12,
+      "questions_with_guidance": 8,
+      "notes": 0,
+      "strings_verified_independent": 38,
+      "strings_verified_primary_only": 8,
+      "response_box_groups_in_pdf": 12
+    }
+  }
+}

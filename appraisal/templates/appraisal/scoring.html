@@ -1,0 +1,54 @@
+{% extends "appraisal/base.html" %}{% load appraisal_extras %}
+{% block title %}Scoring method — {{ app_name }}{% endblock %}
+{% block body %}
+<main class="wrap" style="padding-top:40px">
+  <div class="tabhead"><div><span class="eyebrow">Transparency</span><h2>Publication quality scoring method</h2>
+    <p>How section scores and the overall publication score are produced. Criteria and weights are specific to the study design and can be configured.</p></div></div>
+
+  <div class="cols">
+    <div>
+      <h3 class="sub" style="margin-top:8px">1 · Criteria are rated from evidence</h3>
+      <p>Each of the eleven publication sections has predefined criteria. The AI rates every criterion and must quote the passage that supports the rating.
+        Criteria are tagged <b>methodology</b> (how the study was done) or <b>reporting</b> (how well it is described), so the two are reported separately.</p>
+      <table class="ledger"><thead><tr><th>Rating</th><th class="r">Value</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td><span class="rate rate--met">Met</span></td><td class="r tnum">1</td><td>Clearly satisfied, with a verified quotation</td></tr>
+        <tr><td><span class="rate rate--partially_met">Partially met</span></td><td class="r tnum">0.5</td><td>Addressed with a material weakness</td></tr>
+        <tr><td><span class="rate rate--not_met">Not met</span></td><td class="r tnum">0</td><td>The publication shows it was not satisfied (methodological weakness)</td></tr>
+        <tr><td><span class="rate rate--not_reported">Not reported</span></td><td class="r tnum">0</td><td>The publication is silent (reporting deficiency)</td></tr>
+        <tr><td><span class="rate rate--not_applicable">Not applicable</span></td><td class="r">excluded</td><td>Cannot apply to this publication; never penalised</td></tr>
+        <tr><td><span class="rate rate--unverified">Unverified</span></td><td class="r">excluded</td><td>Rated met or partially met, but no quotation could be found in the text</td></tr>
+      </tbody></table>
+    </div>
+    <div>
+      <h3 class="sub" style="margin-top:8px">2 · Scores are calculated, not estimated</h3>
+      <p><b>Section score</b> = 100 × Σ(criterion weight × value) ÷ Σ(criterion weight), over the criteria that count. The application computes it; the AI never supplies the number.</p>
+      <p><b>Overall score</b> = Σ(section score × section weight) ÷ Σ(weights of included sections). Sections that are not applicable, or that could not be scored on
+        verifiable evidence, are excluded and the remaining weights are rescaled to 100%.</p>
+      <p>A reviewer can replace any section score, with a mandatory note; the report then labels it “Human-edited” and keeps the AI-derived value on record.</p>
+      <p class="small muted">Descriptive bands (application-defined): {% for cut, label in bands %}{{ label }} ≥ {{ cut }}{% if not forloop.last %} · {% endif %}{% endfor %}.</p>
+    </div>
+  </div>
+
+  <h3 class="sub">3 · Criteria and weights by study design</h3>
+  <nav class="chips">{% for p in profiles %}<a href="?design={{ p.obj.design_key }}" class="{% if p.obj.design_key == selected %}is-on{% endif %}">{{ p.obj.label }}</a>{% endfor %}</nav>
+  {% for p in profiles %}{% if p.obj.design_key == selected %}
+    <p class="small muted">Criteria family: <b>{{ p.family }}</b>{% if p.obj.is_customised %} · <span class="tag tag--human_edited">Customised</span>{% else %} · default configuration{% endif %}</p>
+    <form method="post" action="{% url 'scoring_update' p.obj.design_key %}">{% csrf_token %}
+    <table class="ledger">
+      <thead><tr><th style="width:22%">Section</th><th class="r" style="width:110px">Weight</th><th class="r" style="width:90px">Share</th><th>Predefined criteria</th></tr></thead>
+      <tbody>{% for s in p.sections %}<tr>
+        <td><b>{{ s.label }}</b></td>
+        <td class="r">{% if user.is_staff %}<input class="w-input tnum" type="number" step="0.5" min="0" max="100" name="w_{{ s.key }}" value="{{ s.weight|num }}" aria-label="Weight for {{ s.label }}">{% else %}<span class="tnum">{{ s.weight|num }}</span>{% endif %}</td>
+        <td class="r tnum">{{ s.share|num }}%</td>
+        <td><ul style="margin:0;padding-left:16px">{% for c in s.criteria %}<li style="margin-bottom:3px">{{ c.text }} <span class="kind">{{ c.kind }}</span></li>{% endfor %}</ul></td>
+      </tr>{% endfor %}</tbody>
+      <tfoot><tr><td>Total</td><td class="r tnum">{{ p.total|num }}</td><td class="r">100%</td><td class="small muted" style="font-weight:400">Weights need not sum to 100; they are normalised when the score is calculated.</td></tr></tfoot>
+    </table>
+    {% if user.is_staff %}<div class="actions"><button class="btn" name="action" value="save">Save weights</button>
+      <button class="btn btn--ghost" name="action" value="reset" data-confirm="Reset weights and criteria for this design to the defaults?">Reset to defaults</button>
+      <span class="small muted">Criteria wording can be edited under Administration → Scoring profiles.</span></div>
+    {% else %}<p class="small muted" style="margin-top:12px">Administrators can change weights here after <a href="/admin/login/?next=/scoring/">signing in</a>.</p>{% endif %}
+    </form>
+  {% endif %}{% endfor %}
+</main>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "appraisal/base.html" %}
+{% block title %}Checklist library — {{ app_name }}{% endblock %}
+{% block body %}
+<main class="wrap" style="padding-top:40px">
+  <div class="tabhead"><div><span class="eyebrow">Reference</span><h2>CASP checklist library</h2></div></div>
+
+  <table class="ledger">
+    <thead><tr><th>Study design</th><th>Checklist as printed</th><th>Version</th><th class="r">Questions</th><th>Validation</th><th>Status</th><th>Source file</th></tr></thead>
+    <tbody>
+    {% for g in groups %}{% for c in g.versions %}
+      <tr>
+        <td>{% if forloop.first %}<b>{{ g.label }}</b><br><span class="muted small">{{ g.key }}</span>{% endif %}</td>
+        <td><a class="ledger__title" href="{% url 'library_detail' c.pk %}">{{ c.name }}</a></td>
+        <td>{{ c.version }}{% if c.citation_year %}<br><span class="muted small">cited as CASP ({{ c.citation_year }})</span>{% endif %}</td>
+        <td class="r tnum">{{ c.validation_report.stats.questions_answerable }}</td>
+        <td>{% if c.validation_status == 'passed' %}<span class="tag tag--human_edited">Matches PDF</span>{% else %}<span class="tag tag--failed">{{ c.validation_status }}</span>{% endif %}</td>
+        <td>{% if c.is_active %}<span class="tag tag--approved">Active</span>{% else %}<span class="tag tag--plain">Inactive</span>{% endif %}</td>
+        <td class="muted small">{{ c.source_file }}</td>
+      </tr>
+    {% endfor %}{% empty %}<tr><td colspan="7" class="muted">No checklists are loaded. Run <code>python manage.py load_casp</code>.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+
+  <h3 class="sub" style="margin-top:44px">Add a checklist or a new version</h3>
+  {% if user.is_staff %}
+  <form class="panel" method="post" action="{% url 'library_upload' %}" enctype="multipart/form-data" style="max-width:760px">
+    {% csrf_token %}
+    <p class="small muted">Upload an official CASP checklist PDF. It is extracted, validated word-for-word against the PDF and stored as an
+      inactive version. A checklist that fails validation is not stored. Activate the new version from its page when you are ready.</p>
+    <label class="field" for="pdf">CASP checklist PDF</label><input id="pdf" type="file" name="pdf" accept=".pdf" required>
+    <div class="cols">
+      <div><label class="field" for="ver">Version label</label><input id="ver" type="text" name="version" placeholder="e.g. 2025 or March 2026" required></div>
+      <div><label class="field" for="dkey">Study design key</label><input id="dkey" type="text" name="design_key" list="designkeys" placeholder="leave blank to detect from the file name">
+        <datalist id="designkeys">{% for g in groups %}<option value="{{ g.key }}">{{ g.label }}</option>{% endfor %}</datalist></div>
+    </div>
+    <label class="field" for="dlabel">Study design label (new designs only)</label><input id="dlabel" type="text" name="design_label" placeholder="e.g. Case Series">
+    <div class="actions"><button class="btn">Extract, validate and store</button></div>
+  </form>
+  {% else %}
+  <p class="muted">Checklist versions are managed by administrators. <a href="/admin/login/?next=/library/">Sign in as an administrator</a>
+    to upload a new version or change which version is active.</p>
+  {% endif %}
+</main>
+{% endblock %}

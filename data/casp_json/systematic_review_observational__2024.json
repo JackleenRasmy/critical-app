@@ -1,0 +1,1213 @@
+{
+  "schema": "casp-checklist/1",
+  "extractor_version": "1.0",
+  "design_key": "systematic_review_observational",
+  "design_label": "Systematic Review of Observational Studies",
+  "name": "CASP Checklist: For systematic reviews with meta-analysis of observational studies",
+  "version": "2024",
+  "citation_year": "2024",
+  "citation_example": "Critical Appraisal Skills Programme (2024). CASP (insert name of checklist i.e. systematic reviews with meta-analysis of observational studies Checklist.) [online] Available at: insert URL. Accessed: insert date accessed.",
+  "licence": "©CASP this work is licensed under the Creative Commons Attribution – Non-Commercial- Share A like. To view a copy of this licence, visit https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "attribution_note": "",
+  "preamble": "During critical appraisal, never make assumptions about what the researchers have done. If it is not possible to tell, use the “Can’t tell” response box. If you can’t tell, at best it means the researchers have not been explicit or transparent, but at worst it could mean the researchers have not undertaken a particular task or process. Once you’ve finished the critical appraisal, if there are a large number of “Can’t tell” responses, consider whether the findings of the study are trustworthy and interpret the results with caution.",
+  "source": {
+    "publisher": "Critical Appraisal Skills Programme (CASP)",
+    "file": "CASP-checklist-systematic-reviews-observational-studies-checklist-2024.pdf",
+    "sha256": "39ec831252f1242832f01af7dbf98854c56cc81af0f674381c4bf5ef878a5272",
+    "page_count": 12,
+    "pdf_created": "20241211",
+    "pdf_title": "Systematic Reviews of Observational Studies Checklist"
+  },
+  "items": [
+    {
+      "kind": "section",
+      "letter": "A",
+      "title": "Is the basic study design valid for a systematic review?",
+      "page": 2
+    },
+    {
+      "kind": "question",
+      "id": "1",
+      "number": 1,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "A",
+      "section_title": "Is the basic study design valid for a systematic review?",
+      "text": "Did the systematic review address a clearly formulated research question?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "text",
+          "text": "Did the researchers state a research question and a null hypothesis?",
+          "page": 2
+        },
+        {
+          "type": "text",
+          "text": "For a systematic review of observational studies, a research question can be ‘formulated’ in terms of the PECOT(S) framework:",
+          "page": 2
+        },
+        {
+          "type": "bullet",
+          "text": "Population",
+          "page": 2
+        },
+        {
+          "type": "bullet",
+          "text": "Exposure/Risk factor",
+          "page": 2
+        },
+        {
+          "type": "bullet",
+          "text": "Detection of a beneficial or harmful effect",
+          "page": 2
+        },
+        {
+          "type": "bullet",
+          "text": "Comparator/Controls",
+          "page": 2
+        },
+        {
+          "type": "bullet",
+          "text": "Outcome/s or Event/s",
+          "page": 2
+        },
+        {
+          "type": "bullet",
+          "text": "Time, e.g., length of time in which to detect outcomes or events, or time of exposure",
+          "page": 2
+        },
+        {
+          "type": "bullet",
+          "text": "Setting",
+          "page": 2
+        }
+      ],
+      "supplementary": [],
+      "page": 2
+    },
+    {
+      "kind": "question",
+      "id": "2",
+      "number": 2,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "A",
+      "section_title": "Is the basic study design valid for a systematic review?",
+      "text": "Did the researchers search for appropriate study design(s) to answer the research question?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "text",
+          "text": "If the research question is concerned with the identification of risk factors or exposures associated with a particular event or outcome, observational studies are appropriate study designs to address the research question in a systematic review, for example:",
+          "page": 2
+        },
+        {
+          "type": "bullet",
+          "text": "Cohort studies follow a group of people who share a common characteristic or exposure over time and compare them with another group who do not have that characteristic or exposure.",
+          "page": 2
+        },
+        {
+          "type": "bullet",
+          "text": "Case-control studies compare a group of people who have a specific outcome or condition (cases) with a group of people who do not have it (controls) and look for differences in their past exposures or risk factors.",
+          "page": 2
+        },
+        {
+          "type": "bullet",
+          "text": "Cross-sectional studies measure the prevalence of a characteristic, outcome, or exposure in a population at a single point in time or over a short period.",
+          "page": 2
+        }
+      ],
+      "supplementary": [],
+      "page": 2
+    },
+    {
+      "kind": "note",
+      "section_letter": "A",
+      "after_question_id": "2",
+      "content": [
+        {
+          "type": "text",
+          "text": "Notes to support interpretation of Section A, Questions 1 and 2:",
+          "page": 2
+        },
+        {
+          "type": "text",
+          "text": "If you answered “No” to both these questions:",
+          "page": 2
+        },
+        {
+          "type": "bullet",
+          "text": "It is likely that the researchers did not clearly formulate the fundamental aspects of the research question, and the most appropriate way of answering it. If this is the case, it is likely other problems will arise during the conduct of the systematic review",
+          "page": 2
+        },
+        {
+          "type": "bullet",
+          "text": "Consider whether it would be useful to continue with the critical appraisal process",
+          "page": 2
+        }
+      ],
+      "page": 2
+    },
+    {
+      "kind": "section",
+      "letter": "B",
+      "title": "Is the systematic review methodologically sound?",
+      "page": 2
+    },
+    {
+      "kind": "question",
+      "id": "3",
+      "number": 3,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "B",
+      "section_title": "Is the systematic review methodologically sound?",
+      "text": "Were all the relevant primary research studies likely to have been included in the systematic review?",
+      "is_answerable": false,
+      "response_options": [],
+      "guidance_label": "",
+      "guidance": [],
+      "supplementary": [],
+      "page": 3
+    },
+    {
+      "kind": "question",
+      "id": "3a",
+      "number": 3,
+      "sub_id": "a",
+      "parent_id": "3",
+      "section_letter": "B",
+      "section_title": "Is the systematic review methodologically sound?",
+      "text": "Searching for primary research studies",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "bullet",
+          "text": "Was the search strategy comprehensive and clearly reported?",
+          "page": 3
+        },
+        {
+          "type": "bullet",
+          "text": "Did the search include 1 or more of the major bibliographic databases, e.g., MEDLINE/PubMed, and Embase?",
+          "page": 3
+        },
+        {
+          "type": "bullet",
+          "text": "Did the researchers provide MESH terms for MEDLINE, or their equivalent for other databases?",
+          "page": 3
+        },
+        {
+          "type": "bullet",
+          "text": "Were relevant subject-specific bibliographic databases searched?",
+          "page": 3
+        },
+        {
+          "type": "bullet",
+          "text": "Did the search include non-English language studies?",
+          "page": 3
+        },
+        {
+          "type": "bullet",
+          "text": "Did the researchers undertake citation searching, including hand-searching of reference lists from primary research studies included in the systematic review?",
+          "page": 3
+        },
+        {
+          "type": "bullet",
+          "text": "Did the search include unpublished studies? For instance, did the search include registers of ongoing trials or preprint repositories?",
+          "page": 3
+        },
+        {
+          "type": "bullet",
+          "text": "Did the researchers consult experts in the field about potential primary research studies or ongoing trials that could be included?",
+          "page": 3
+        }
+      ],
+      "supplementary": [],
+      "page": 3
+    },
+    {
+      "kind": "question",
+      "id": "3b",
+      "number": 3,
+      "sub_id": "b",
+      "parent_id": "3",
+      "section_letter": "B",
+      "section_title": "Is the systematic review methodologically sound?",
+      "text": "Screening primary research studies from the search",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "bullet",
+          "text": "Did the researchers define appropriate eligibility or inclusion and exclusion criteria for the research question?",
+          "page": 3
+        },
+        {
+          "type": "bullet",
+          "text": "Did the researchers design and implement a robust process to screen the primary research studies? For instance, two researchers working independently, with a third independent researcher to resolve any disagreements.",
+          "page": 3
+        },
+        {
+          "type": "bullet",
+          "text": "Was screening based on title and abstract of primary research studies found during the search?",
+          "page": 3
+        },
+        {
+          "type": "bullet",
+          "text": "Did the researchers adhere to the eligibility criteria?",
+          "page": 3
+        }
+      ],
+      "supplementary": [],
+      "page": 3
+    },
+    {
+      "kind": "question",
+      "id": "3c",
+      "number": 3,
+      "sub_id": "c",
+      "parent_id": "3",
+      "section_letter": "B",
+      "section_title": "Is the systematic review methodologically sound?",
+      "text": "Selecting primary research studies to include in the systematic review",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "bullet",
+          "text": "Did the researchers design and implement a robust process to select the primary research studies according to the eligibility criteria? For instance, two researchers working independently, with a third independent researcher to resolve any disagreements.",
+          "page": 3
+        },
+        {
+          "type": "bullet",
+          "text": "Were decisions to include or exclude primary research studies based on full-text analysis?",
+          "page": 4
+        },
+        {
+          "type": "bullet",
+          "text": "Did the researchers adhere to the eligibility criteria?",
+          "page": 4
+        },
+        {
+          "type": "bullet",
+          "text": "Was the level of agreement between the researchers responsible for selecting the primary research studies calculated and reported? For instance, by calculating the kappa statistic of inter-rater reliability?",
+          "page": 4
+        }
+      ],
+      "supplementary": [],
+      "page": 3
+    },
+    {
+      "kind": "question",
+      "id": "3d",
+      "number": 3,
+      "sub_id": "d",
+      "parent_id": "3",
+      "section_letter": "B",
+      "section_title": "Is the systematic review methodologically sound?",
+      "text": "Summarising the search and its outputs",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "text",
+          "text": "Did the researchers present a PRISMA-type flowchart, including the numbers of primary research studies that were:",
+          "page": 4
+        },
+        {
+          "type": "bullet",
+          "text": "Duplicates?",
+          "page": 4
+        },
+        {
+          "type": "bullet",
+          "text": "Screened out?",
+          "page": 4
+        },
+        {
+          "type": "bullet",
+          "text": "Excluded, with the reasons for exclusion?",
+          "page": 4
+        },
+        {
+          "type": "bullet",
+          "text": "Included in the systematic review?",
+          "page": 4
+        },
+        {
+          "type": "bullet",
+          "text": "Included in the meta-analysis (data may not have been complete in some of the primary research studies)?",
+          "page": 4
+        }
+      ],
+      "supplementary": [],
+      "page": 4
+    },
+    {
+      "kind": "question",
+      "id": "4",
+      "number": 4,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "B",
+      "section_title": "Is the systematic review methodologically sound?",
+      "text": "Did the researchers assess the validity or methodological rigour of the primary research studies included in the systematic review?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "text",
+          "text": "Lack of methodological rigour in the individual primary research studies can affect the validity and interpretation of the findings of the systematic review with meta-analysis.",
+          "page": 4
+        },
+        {
+          "type": "bullet",
+          "text": "Did the researchers use a validated tool to assess the methodological rigour of the primary research studies included in the systematic review?",
+          "page": 4
+        },
+        {
+          "type": "bullet",
+          "text": "Was the tool appropriate to assess the type(s) of study design(s) included in the systematic review? For example, for case-control and cohort studies, the Newcastle-Ottawa Scale or the ROBINS-E tool.",
+          "page": 4
+        },
+        {
+          "type": "bullet",
+          "text": "Did the researchers present the findings from their quality assessment in sufficient detail, and interpret them accurately?",
+          "page": 4
+        }
+      ],
+      "supplementary": [],
+      "page": 4
+    },
+    {
+      "kind": "question",
+      "id": "5",
+      "number": 5,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "B",
+      "section_title": "Is the systematic review methodologically sound?",
+      "text": "Did the researchers extract, and present information from the individual primary research studies appropriately and transparently?",
+      "is_answerable": false,
+      "response_options": [],
+      "guidance_label": "",
+      "guidance": [],
+      "supplementary": [],
+      "page": 4
+    },
+    {
+      "kind": "question",
+      "id": "5a",
+      "number": 5,
+      "sub_id": "a",
+      "parent_id": "5",
+      "section_letter": "B",
+      "section_title": "Is the systematic review methodologically sound?",
+      "text": "Extraction of data",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "bullet",
+          "text": "Did the researchers design and implement a robust process for the extraction of data from the individual primary research studies?",
+          "page": 5
+        },
+        {
+          "type": "bullet",
+          "text": "Did the researchers follow guidance on data extraction?",
+          "page": 5
+        },
+        {
+          "type": "bullet",
+          "text": "Did the researchers use a standardised form or software programme to record the data to ensure completeness and accuracy?",
+          "page": 5
+        },
+        {
+          "type": "bullet",
+          "text": "Did the researchers extract the relevant data for the study-level characteristics and the results of each primary research study?",
+          "page": 5
+        }
+      ],
+      "supplementary": [],
+      "page": 4
+    },
+    {
+      "kind": "question",
+      "id": "5b",
+      "number": 5,
+      "sub_id": "b",
+      "parent_id": "5",
+      "section_letter": "B",
+      "section_title": "Is the systematic review methodologically sound?",
+      "text": "Presentation of data",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "bullet",
+          "text": "Did the researchers present the key characteristics of the individual primary research studies, e.g., in a table? For instance, the number of participants, the profile of participants (age, sex), the intervention, the comparator, the outcome/s evaluated, and the study timeframe.",
+          "page": 5
+        },
+        {
+          "type": "bullet",
+          "text": "Did the researchers present the results of the individual primary research studies in a Forest plot or combination of table and Forest plot? For instance, the effect size/s, the confidence-interval ranges, and the P values. NB: The Forest plot should also show the overall result from the meta-analysis",
+          "page": 5
+        }
+      ],
+      "supplementary": [],
+      "page": 5
+    },
+    {
+      "kind": "note",
+      "section_letter": "B",
+      "after_question_id": "5b",
+      "content": [
+        {
+          "type": "text",
+          "text": "Notes to support the interpretation of Section B, Questions 3-5:",
+          "page": 5
+        },
+        {
+          "type": "text",
+          "text": "If you answered “No” to these questions, it is likely that there is a lack of methodological rigour in the conduct of the systematic review, which means it is best to interpret the results with caution, and to assess how those aspects of poor methodology will have an impact on the results of the systematic review.",
+          "page": 5
+        },
+        {
+          "type": "bullet",
+          "text": "For Question 3, a “No” response indicates that this systematic review may have missed primary research studies that could have contributed to answering the research question; in a systematic review with meta-analysis, the results of any missing primary research studies could have altered the effect estimate for the systematic review.",
+          "page": 5
+        },
+        {
+          "type": "bullet",
+          "text": "For Question 4, a “No” response indicates that the researchers did not identify any systematic bias or confounding factors in the primary research studies that could have affected the results of the systematic review; in the absence of this information, it is not possible for you to assess in what ways the results of the systematic review could have been affected, and it is best to be cautious when interpreting the results.",
+          "page": 5
+        },
+        {
+          "type": "bullet",
+          "text": "For Question 5, a “No” response indicates that the researchers did not organise the data from the primary research studies in a coherent way such that it could analysed appropriately, and thereby reliable conclusions drawn from it.",
+          "page": 5
+        },
+        {
+          "type": "text",
+          "text": "If you answered “No” to all three questions in Section B, consider whether it would be useful to continue with the critical appraisal process.",
+          "page": 5
+        }
+      ],
+      "page": 5
+    },
+    {
+      "kind": "section",
+      "letter": "C",
+      "title": "Are the results of the systematic review trustworthy?",
+      "page": 5
+    },
+    {
+      "kind": "question",
+      "id": "6",
+      "number": 6,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "C",
+      "section_title": "Are the results of the systematic review trustworthy?",
+      "text": "Did the researchers analyse the pooled results of the individual primary research studies appropriately?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "bullet",
+          "text": "Did the researchers undertake a sample-size estimation during the design and planning of the systematic review?",
+          "page": 6
+        },
+        {
+          "type": "bullet",
+          "text": "Did the number of participants whose outcomes were entered into the analysis meet that estimation, i.e., was the sample size sufficient to detect any effect on the outcomes of interest?",
+          "page": 6
+        },
+        {
+          "type": "bullet",
+          "text": "Did the researchers use an appropriate effect measure?",
+          "page": 6
+        },
+        {
+          "type": "bullet",
+          "text": "Did the researchers provide confidence-interval ranges for the effect estimates in the systematic review?",
+          "page": 6
+        },
+        {
+          "type": "bullet",
+          "text": "Did the researchers provide p values for the effect estimates in the systematic review?",
+          "page": 6
+        },
+        {
+          "type": "bullet",
+          "text": "Did the researchers provide a minimal important difference, that is the smallest possible difference in outcome that would be meaningful to people experiencing the exposure or risk factor?",
+          "page": 6
+        },
+        {
+          "type": "bullet",
+          "text": "Did the researchers assess the level of statistical heterogeneity (variability) among the primary research studies? For example, using the I2 statistic.",
+          "page": 6
+        },
+        {
+          "type": "bullet",
+          "text": "Did the researchers use an appropriate model of meta-analysis for the level of heterogeneity among the primary research studies (a random-effects model if there was heterogeneity or a fixed-effects model if the primary research studies were all investigating the same underlying effect)?",
+          "page": 6
+        },
+        {
+          "type": "bullet",
+          "text": "Did the researchers perform any sensitivity analyses?",
+          "page": 6
+        },
+        {
+          "type": "bullet",
+          "text": "Did the researchers analyse the reasons for heterogeneity using subgroup analysis or meta-regression? For subgroup analysis, see Question 6.1, and for meta-regression see Question 6.2.",
+          "page": 6
+        },
+        {
+          "type": "bullet",
+          "text": "Did the researchers investigate the small-study-effect, and assess the potential for publication bias in the systematic review (e.g., using a funnel plot)?",
+          "page": 6
+        }
+      ],
+      "supplementary": [],
+      "page": 5
+    },
+    {
+      "kind": "question",
+      "id": "6.1",
+      "number": 6,
+      "sub_id": "1",
+      "parent_id": "6",
+      "section_letter": "C",
+      "section_title": "Are the results of the systematic review trustworthy?",
+      "text": "Subgroup analysis",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "text",
+          "text": "Were the characteristics or effect modifiers for investigation:",
+          "page": 6
+        },
+        {
+          "type": "bullet",
+          "text": "Specified in the study protocol, with the direction of effect, and statistical tests to be used?",
+          "page": 6
+        },
+        {
+          "type": "bullet",
+          "text": "Clearly defined, with a rationale for selection?",
+          "page": 6
+        },
+        {
+          "type": "bullet",
+          "text": "Not closely related to other characteristics, i.e., differentiation is possible?",
+          "page": 6
+        },
+        {
+          "type": "bullet",
+          "text": "Analysed in relation to the primary outcome?",
+          "page": 6
+        },
+        {
+          "type": "text",
+          "text": "If continuous data were allocated to categories, were the thresholds or cut-off points specified in the study protocol together with a rationale?",
+          "page": 6
+        },
+        {
+          "type": "text",
+          "text": "If a large number of characteristics were investigated, or subgroup analyses conducted, did the researchers adjust for multiple testing?",
+          "page": 6
+        },
+        {
+          "type": "text",
+          "text": "Was a test for interaction undertaken to determine whether any subgroup effects were statistically significant?",
+          "page": 6
+        },
+        {
+          "type": "text",
+          "text": "Was the analysis of effect modification based on comparison within rather than between studies?",
+          "page": 6
+        }
+      ],
+      "supplementary": [],
+      "page": 6
+    },
+    {
+      "kind": "question",
+      "id": "6.2",
+      "number": 6,
+      "sub_id": "2",
+      "parent_id": "6",
+      "section_letter": "C",
+      "section_title": "Are the results of the systematic review trustworthy?",
+      "text": "Meta-regression",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "text",
+          "text": "Were the characteristics or effect modifiers for investigation:",
+          "page": 7
+        },
+        {
+          "type": "bullet",
+          "text": "Specified in the study protocol, with the direction of effect?",
+          "page": 7
+        },
+        {
+          "type": "bullet",
+          "text": "Continuous data? If continuous data were allocated to categories, were the thresholds or cut-off points specified in the study protocol with a rationale for selection?",
+          "page": 7
+        },
+        {
+          "type": "text",
+          "text": "If a large number of characteristics or effect modifiers were investigated, or meta-regression analyses performed, did the researchers adjust for multiple testing?",
+          "page": 7
+        },
+        {
+          "type": "text",
+          "text": "Was a test for interaction undertaken to determine whether any effects were statistically significant?",
+          "page": 7
+        },
+        {
+          "type": "text",
+          "text": "Was a random-effects model used for the meta-regression analyses?",
+          "page": 7
+        },
+        {
+          "type": "text",
+          "text": "Was the analysis of effect modification based on comparison within rather than between studies?",
+          "page": 7
+        }
+      ],
+      "supplementary": [],
+      "page": 6
+    },
+    {
+      "kind": "question",
+      "id": "7",
+      "number": 7,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "C",
+      "section_title": "Are the results of the systematic review trustworthy?",
+      "text": "Did the researchers report any limitations of the systematic review and, if so, do the limitations discussed cover all the issues you have identified during critical appraisal?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "bullet",
+          "text": "Did the researchers comment on the size of the sample in the meta-analysis and whether it was large enough to detect an effect of the exposure or risk factor if there was one?",
+          "page": 7
+        },
+        {
+          "type": "bullet",
+          "text": "Did the researchers consider the appropriateness of the effect measure or measures they used?",
+          "page": 7
+        },
+        {
+          "type": "bullet",
+          "text": "Did the researchers reflect on the precision of the results of the systematic review, i.e., the confidence-interval range? The smaller the range, the narrower the confidence intervals, meaning the result is more precise, and closer to the true effect size.",
+          "page": 7
+        },
+        {
+          "type": "bullet",
+          "text": "If relevant, did the researchers note whether the confidence-interval range included the “line of no effect” (0 for a difference, 1 for a ratio, where the null hypothesis holds true), or whether the lower limit of the confidence-interval range was close to the “line of no effect”, and discuss the implications for the results of the meta-analysis?",
+          "page": 7
+        },
+        {
+          "type": "bullet",
+          "text": "If the results were statistically significant (i.e., they were less likely to be due to chance), did the researchers discuss whether the results would be important or meaningful for the outcomes experienced by individuals and/or populations using a minimal important difference specific to the research question?",
+          "page": 7
+        },
+        {
+          "type": "bullet",
+          "text": "Did the researchers consider whether relevant primary research studies could have been missed?",
+          "page": 7
+        },
+        {
+          "type": "bullet",
+          "text": "Did the researchers mention any systematic bias identified during the risk-of-bias/quality assessment of the primary research studies, and explain how it might have influenced the effect estimate in the meta-analysis?",
+          "page": 7
+        },
+        {
+          "type": "bullet",
+          "text": "Did the researchers mention any potential sources of confounding that could have influenced the effect estimate in the meta-analysis?",
+          "page": 7
+        },
+        {
+          "type": "bullet",
+          "text": "Did the researchers discuss the implications of any sensitivity analyses?",
+          "page": 7
+        },
+        {
+          "type": "bullet",
+          "text": "Did the researchers discuss the impact of the level of heterogeneity on the results of the meta-analysis?",
+          "page": 7
+        },
+        {
+          "type": "bullet",
+          "text": "Did the researchers investigate the reasons for any heterogeneity across the primary research studies and discuss the implications? For subgroup analysis, see Question 7.1, and for meta-regression, see Question 7.2.",
+          "page": 7
+        },
+        {
+          "type": "bullet",
+          "text": "Did the researchers discuss the effect of any publication bias on the results of the meta-analysis?",
+          "page": 7
+        }
+      ],
+      "supplementary": [],
+      "page": 7
+    },
+    {
+      "kind": "question",
+      "id": "7.1",
+      "number": 7,
+      "sub_id": "1",
+      "parent_id": "7",
+      "section_letter": "C",
+      "section_title": "Are the results of the systematic review trustworthy?",
+      "text": "Subgroup analysis",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "bullet",
+          "text": "If characteristics or effect modifiers were not pre-specified, did the researchers address whether bias was introduced into the analysis?",
+          "page": 8
+        },
+        {
+          "type": "bullet",
+          "text": "Did the researchers reflect on whether the characteristics or effect modifiers selected were well-defined to ensure clarity about the effect being investigated?",
+          "page": 8
+        },
+        {
+          "type": "bullet",
+          "text": "If no rationale was given for the selection of specific characteristics or effect modifiers, or the rationale was not supported by evidence or a plausible argument of meaningfulness, did the researchers discuss whether this affected the validity or relevance of the subgroup analysis?",
+          "page": 8
+        },
+        {
+          "type": "bullet",
+          "text": "If characteristics or effect modifiers were closely related to other characteristics, did the researchers mention the potential for confounding?",
+          "page": 8
+        },
+        {
+          "type": "bullet",
+          "text": "Did the researchers outline whether the sample sizes in any subgroup analyses were sufficient to detect an effect of the exposure or risk factor on the primary outcome?",
+          "page": 8
+        },
+        {
+          "type": "bullet",
+          "text": "If continuous data were allocated to categories, did the researchers address whether the thresholds or cut-off points could have introduced bias into the subgroup analysis or were not meaningful either clinically or in terms of public and population health?",
+          "page": 8
+        },
+        {
+          "type": "bullet",
+          "text": "If more than three characteristics or effect modifiers were investigated or subgroup analyses performed, did the researchers adjust for multiple testing and consider the potential to generate Type I errors?",
+          "page": 8
+        },
+        {
+          "type": "bullet",
+          "text": "Did the researchers explain the results of any tests for interaction, and whether they were statistically significant?",
+          "page": 8
+        },
+        {
+          "type": "bullet",
+          "text": "Did the researchers discuss the implications of whether the results of tests for interaction were quantitative or qualitative?",
+          "page": 8
+        },
+        {
+          "type": "bullet",
+          "text": "If the analysis of effect modification was based on a comparison between studies, did the researchers reflect on whether the number of studies in the smallest subgroups was large enough for the results to be credible?",
+          "page": 8
+        }
+      ],
+      "supplementary": [],
+      "page": 7
+    },
+    {
+      "kind": "question",
+      "id": "7.2",
+      "number": 7,
+      "sub_id": "2",
+      "parent_id": "7",
+      "section_letter": "C",
+      "section_title": "Are the results of the systematic review trustworthy?",
+      "text": "Meta-regression",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "bullet",
+          "text": "If characteristics or effect modifiers were not pre-specified, did the researchers address whether bias was introduced into the analysis?",
+          "page": 8
+        },
+        {
+          "type": "bullet",
+          "text": "If continuous data were allocated into categories, did the researchers address whether any thresholds or cut-off points for categorisation were arbitrary and could have introduced bias into the meta-regression or whether they were not meaningful clinically and/or in terms of public and population health?",
+          "page": 8
+        },
+        {
+          "type": "bullet",
+          "text": "If more than three characteristics or effect modifiers were investigated, or meta-regression analyses performed, did the researchers adjust for multiple testing and consider the potential to generate Type I errors?",
+          "page": 8
+        },
+        {
+          "type": "bullet",
+          "text": "Did the researchers discuss the implications of any tests for interaction and whether they were statistically significant?",
+          "page": 8
+        },
+        {
+          "type": "bullet",
+          "text": "If a random-effects model was not used to account for residual heterogeneity and/or mixed effects, which would have allowed for both within-study and between-study variation, did the researchers outline the implications for the results?",
+          "page": 9
+        },
+        {
+          "type": "bullet",
+          "text": "If the analysis of effect modification was based on a between-study comparison, did the researchers reflect on whether the number of primary research studies in the meta-regression was sufficient for the results to be credible?",
+          "page": 9
+        }
+      ],
+      "supplementary": [],
+      "page": 8
+    },
+    {
+      "kind": "question",
+      "id": "8",
+      "number": 8,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "C",
+      "section_title": "Are the results of the systematic review trustworthy?",
+      "text": "Would the benefits of acting upon the results outweigh any potential disadvantages, harms and/or additional demand for resources associated with acting on the results?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "bullet",
+          "text": "Are you clear about the likely benefits of acting upon the results bearing in mind the potential impacts of any study limitations?",
+          "page": 9
+        },
+        {
+          "type": "bullet",
+          "text": "Did the researchers identify any potential disadvantages, unwanted outcomes, or negative impacts of acting on the results of the systematic review?",
+          "page": 9
+        },
+        {
+          "type": "bullet",
+          "text": "If so, did the researchers assess any benefits against the disadvantages, unwanted outcomes, or negative impacts, and discuss the overall balance between benefit and harm?",
+          "page": 9
+        },
+        {
+          "type": "bullet",
+          "text": "Did the researchers report any information on the potential demand for resources (e.g., cost, workforce, time, skills levels/skill mix, training needs, data collection and analysis, IT requirements) that might be associated with acting on the results of the systematic review?",
+          "page": 9
+        }
+      ],
+      "supplementary": [],
+      "page": 9
+    },
+    {
+      "kind": "note",
+      "section_letter": "C",
+      "after_question_id": "8",
+      "content": [
+        {
+          "type": "text",
+          "text": "Notes to support interpretation of Section C, Questions 6, 7 & 8: If you answered “No” to these questions, it is likely that the researchers did not analyse and interpret the information from the primary research studies appropriately, nor did they discuss the limitations of the systematic review as fully as possible so it is not possible for you to assess the trustworthiness (validity and credibility) of the results of the systematic review. Finally, if there is no information on the likely resource demands of intervention, it is not possible for you to judge whether you have the resource capacity to act upon the results.",
+          "page": 9
+        },
+        {
+          "type": "text",
+          "text": "If you answered “No” to all three questions in Section C, consider whether it would be useful to continue with the critical appraisal process.",
+          "page": 9
+        }
+      ],
+      "page": 9
+    },
+    {
+      "kind": "section",
+      "letter": "D",
+      "title": "Are the results of the systematic review relevant locally?",
+      "page": 9
+    },
+    {
+      "kind": "question",
+      "id": "9",
+      "number": 9,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "D",
+      "section_title": "Are the results of the systematic review relevant locally?",
+      "text": "Can the results of the systematic review be applied to your local population/in your local setting or context?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "bullet",
+          "text": "Are there differences between your local population and the participants in the primary research studies in the systematic review that would influence whether you would act upon the results?",
+          "page": 9
+        },
+        {
+          "type": "bullet",
+          "text": "Are there differences between your local setting and the settings or contexts in the primary research studies in the systematic review that would influence whether you would act upon the results?",
+          "page": 9
+        },
+        {
+          "type": "bullet",
+          "text": "Are there any outcomes or other factors that the researchers could have studied that would have been useful to you bearing in mind the needs of your local population and/or setting?",
+          "page": 9
+        }
+      ],
+      "supplementary": [],
+      "page": 9
+    },
+    {
+      "kind": "note",
+      "section_letter": "D",
+      "after_question_id": "9",
+      "content": [
+        {
+          "type": "text",
+          "text": "Notes to support interpretation of Section D, Question 9:",
+          "page": 9
+        },
+        {
+          "type": "bullet",
+          "text": "If you answered “No” to this question, it is not necessary to answer Question 10 because, irrespective of a systematic review’s methodological rigour, the results are not applicable to the individuals or populations for whom you are responsible.",
+          "page": 10
+        },
+        {
+          "type": "bullet",
+          "text": "If you answered “Yes” to Question 9, answer Question 10",
+          "page": 10
+        }
+      ],
+      "page": 9
+    },
+    {
+      "kind": "section",
+      "letter": "E",
+      "title": "Will the implementation of the results represent greater value for your service users or population?",
+      "page": 10
+    },
+    {
+      "kind": "question",
+      "id": "10",
+      "number": 10,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "E",
+      "section_title": "Will the implementation of the results represent greater value for your service users or population?",
+      "text": "If actioned, would the findings from the systematic review represent greater or additional value for the individuals or populations for whom you are responsible?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "text",
+          "text": "Value equals the Outcome/s (Benefit minus Harm) divided by the Resources required for implementation.",
+          "page": 10
+        },
+        {
+          "type": "bullet",
+          "text": "What resources would be needed to take action on the findings of the systematic review? Take account of various types of resource, not only costs, but also time, skills mix, skills development or training needs, IT requirements, and other material resources.",
+          "page": 10
+        },
+        {
+          "type": "bullet",
+          "text": "If necessary, are you able to disinvest resources from other activities to be able to re-invest in actioning the findings from the systematic review?",
+          "page": 10
+        }
+      ],
+      "supplementary": [],
+      "page": 10
+    },
+    {
+      "kind": "note",
+      "section_letter": "E",
+      "after_question_id": "10",
+      "content": [
+        {
+          "type": "text",
+          "text": "Notes to support interpretation of Section E, Question 10:",
+          "page": 10
+        },
+        {
+          "type": "bullet",
+          "text": "If you answered “No” to this question, it is likely that the findings of the systematic review will not confer greater or additional benefit or value on the individuals and/or populations for whom you are responsible, despite the systematic review’s applicability to your local setting.",
+          "page": 10
+        },
+        {
+          "type": "bullet",
+          "text": "If you answered “Yes” to the question, it is likely that the findings of the systematic review will confer greater or additional benefit or value on the individuals and/or populations for whom you are responsible, and you need to discuss with colleagues whether it would be appropriate to implement the findings in your local setting.",
+          "page": 10
+        }
+      ],
+      "page": 10
+    },
+    {
+      "kind": "question",
+      "id": "final",
+      "number": null,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "E",
+      "section_title": "Will the implementation of the results represent greater value for your service users or population?",
+      "text": "What is your conclusion about the systematic review – can it be used to support evidence-based decision-making?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "bullet",
+          "text": "Would you use it to change practice or to recommend changes to care policy and procedures in your organisation?",
+          "page": 10
+        },
+        {
+          "type": "bullet",
+          "text": "Could you judiciously take action on the information about the exposure or risk factor without delay?",
+          "page": 10
+        }
+      ],
+      "supplementary": [],
+      "page": 10
+    }
+  ],
+  "unparsed": [],
+  "validation": {
+    "status": "passed",
+    "errors": [],
+    "warnings": [],
+    "per_question": {
+      "1": "verified",
+      "2": "verified_primary_only",
+      "3": "verified_primary_only",
+      "3a": "verified",
+      "3b": "verified_primary_only",
+      "3c": "verified_primary_only",
+      "3d": "verified",
+      "4": "verified",
+      "5": "verified_primary_only",
+      "5a": "verified",
+      "5b": "verified",
+      "6": "verified_primary_only",
+      "6.1": "verified",
+      "6.2": "verified",
+      "7": "verified_primary_only",
+      "7.1": "verified",
+      "7.2": "verified",
+      "8": "verified",
+      "9": "verified",
+      "10": "verified",
+      "final": "verified_primary_only"
+    },
+    "stats": {
+      "sections": 5,
+      "questions_total": 21,
+      "questions_answerable": 19,
+      "questions_with_guidance": 19,
+      "notes": 5,
+      "strings_verified_independent": 167,
+      "strings_verified_primary_only": 8,
+      "response_box_groups_in_pdf": 19
+    }
+  }
+}

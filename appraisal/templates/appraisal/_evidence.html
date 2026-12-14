@@ -1,0 +1,9 @@
+{% load appraisal_extras %}{% if items %}<ul class="evidence">
+{% for e in items %}<li class="ev ev--{{ e.verification }}">
+  {% if e.page %}<button type="button" class="ev__quote" data-evidence data-page="{{ e.page }}" data-quote="{{ e.quote }}"
+      data-url="{% url 'page_text' appraisal_id e.page %}" title="Show this passage on page {{ e.page }}">“{{ e.quote }}”</button>
+  {% else %}<span class="ev__quote">“{{ e.quote }}”</span>{% endif %}
+  <span class="ev__meta">{% if e.page %}p. {{ e.page }}{% else %}page not given{% endif %}{% if e.section %} · {{ e.section }}{% endif %} ·
+    <span class="ev__status">{{ e.verification|verification_label }}</span></span>
+</li>{% endfor %}
+</ul>{% elif empty %}<p class="muted small">{{ empty }}</p>{% endif %}

@@ -1,0 +1,85 @@
+{% load appraisal_extras %}
+<div class="tabhead"><div><h2>Study information</h2><p>Bibliographic details, study design classification and the structure of the publication as extracted from the PDF.</p></div></div>
+
+<div class="cols--3 cols">
+  <div class="stat">
+    <div class="stat__l">Overall publication score</div>
+    <div class="stat__n tnum" style="color: {{ report.overall.score|score_colour }}">{{ report.overall.score|num }}<span class="muted" style="font-size:1rem"> / 100</span></div>
+    <div class="small muted" style="margin-top:8px">{{ report.overall.band }}{% if report.overall.human_adjusted %} · includes reviewer adjustments{% endif %}<br>AI-generated indicator, not a CASP score</div>
+  </div>
+  <div class="stat">
+    <div class="stat__l">CASP checklist answers</div>
+    <div class="tally">
+      <div><b style="color:var(--green)">{{ report.casp.counts.Yes }}</b><span>Yes</span></div>
+      <div><b style="color:var(--red)">{{ report.casp.counts.No }}</b><span>No</span></div>
+      <div><b style="color:var(--gold)">{{ report.casp.counts|get:"Can't Tell" }}</b><span>Can't tell</span></div>
+      <div><b class="muted">{{ report.casp.counts|get:"Not Applicable" }}</b><span>N/A</span></div>
+    </div>
+  </div>
+  <div class="stat">
+    <div class="stat__l">Evidence traceability</div>
+    <div class="stat__n tnum">{{ report.evidence_stats.supported_pct|num }}<span class="muted" style="font-size:1rem">%</span></div>
+    <div class="small muted" style="margin-top:8px">{{ report.evidence_stats.supported }} of {{ report.evidence_stats.total }} quotations located in the publication text</div>
+  </div>
+</div>
+
+{% if report.synthesis.executive_summary %}
+<h3 class="sub">Executive summary <span class="tag tag--{% if report.synthesis_provenance == 'AI-generated' %}ai{% else %}human_edited{% endif %}" style="float:right">{{ report.synthesis_provenance }}</span></h3>
+<p class="prose serif" style="font-size:1.06rem">{{ report.synthesis.executive_summary }}</p>
+{% endif %}
+
+<div class="cols">
+  <div>
+    <h3 class="sub">Publication</h3>
+    <dl class="facts">
+      <dt>Title</dt><dd>{{ pub.display_title }}</dd>
+      <dt>Authors</dt><dd>{{ pub.authors|join:", "|default:"Not identified in the publication" }}</dd>
+      <dt>Journal</dt><dd>{{ pub.journal|default:"Not identified" }}</dd>
+      <dt>Year</dt><dd>{{ pub.year|default:"Not identified" }}</dd>
+      <dt>DOI</dt><dd>{{ pub.doi|default:"Not found in the publication" }}</dd>
+      <dt>PMID</dt><dd>{{ pub.pmid|default:"Not found in the publication" }}</dd>
+      <dt>File</dt><dd>{{ pub.original_name }} · {{ pub.page_count }} pages · {{ pub.tables|length }} tables · {{ pub.figures|length }} figure captions</dd>
+    </dl>
+    <p class="small muted" style="margin-top:8px">Bibliographic values are kept only when they are printed in the publication text; nothing is looked up externally.</p>
+    {% for w in pub.extraction_warnings %}<p class="flagnote">{{ w }}</p>{% endfor %}
+  </div>
+  <div>
+    <h3 class="sub">Study design classification</h3>
+    <dl class="facts">
+      <dt>Design</dt><dd><b>{{ report.design.label }}</b><br><span class="muted">{{ report.design.description }}</span></dd>
+      <dt>Determined</dt><dd>{{ report.design.source_label }} · AI confidence {{ report.design.confidence|pct }}</dd>
+      <dt>Checklist</dt><dd><a href="{% url 'library_detail' appraisal.checklist.pk %}">{{ report.checklist.name }}</a> · version {{ report.checklist.version }}</dd>
+    </dl>
+    <p class="prose small" style="margin-top:10px">{{ report.design.rationale }}</p>
+    {% evidence_list report.design.evidence appraisal.pk %}
+    {% if not appraisal.is_approved %}
+    <details class="edit"><summary>Change the study design</summary>
+      <form method="post" action="{% url 'confirm_design' appraisal.pk %}" data-confirm="Changing the checklist discards the current CASP answers, scores and synthesis and runs the analysis again. Continue?">
+        {% csrf_token %}
+        <label class="field" for="dk2">Study design and checklist</label>
+        <select id="dk2" name="design_key">{% for d in designs %}<option value="{{ d.design_key }}" {% if d.design_key == appraisal.checklist.design_key %}selected{% endif %}>{{ d.label }}</option>{% endfor %}</select>
+        <div class="actions"><button class="btn btn--sm">Apply and re-run</button></div>
+      </form>
+    </details>{% endif %}
+  </div>
+</div>
+
+<h3 class="sub">Sections identified in the publication</h3>
+<table class="ledger">
+  <thead><tr><th>Section</th><th>Heading as printed</th><th>Pages</th><th>Identified by</th></tr></thead>
+  <tbody>{% for s in pub.sections %}
+    <tr><td><b>{{ s.label }}</b></td>
+      <td>{% if s.present %}{{ s.heading|default:"(no separate heading)" }}{% else %}<span class="muted">Not identified as a distinct section</span>{% endif %}</td>
+      <td class="tnum">{% if s.present %}{{ s.start_page }}{% if s.end_page != s.start_page %}–{{ s.end_page }}{% endif %}{% else %}—{% endif %}</td>
+      <td class="muted small">{% if s.source == 'ai' %}AI reading{% else %}Heading detection{% endif %}</td></tr>
+  {% endfor %}</tbody>
+</table>
+
+<h3 class="sub">Activity</h3>
+<table class="ledger">
+  <tbody>{% for e in events %}<tr><td class="muted small tnum" style="width:160px">{{ e.at|date:"d M Y, H:i" }}</td><td style="width:180px">{{ e.actor }}</td><td><b>{{ e.action }}</b> <span class="muted">{{ e.detail }}</span></td></tr>{% endfor %}</tbody>
+</table>
+<div class="actions">
+  <form method="post" action="{% url 'delete_appraisal' appraisal.pk %}" data-confirm="Delete this appraisal and its uploaded file? This cannot be undone.">{% csrf_token %}<button class="btn btn--danger btn--sm">Delete this appraisal</button></form>
+  {% if report.usage.calls %}<span class="muted small">Model {{ report.usage.model }} · {{ report.usage.calls }} calls · {{ report.usage.input_tokens|add:report.usage.cache_read_input_tokens|add:report.usage.cache_creation_input_tokens }} input and {{ report.usage.output_tokens }} output tokens</span>{% endif %}
+</div>

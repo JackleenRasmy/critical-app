@@ -1,0 +1,566 @@
+{
+  "schema": "casp-checklist/1",
+  "extractor_version": "1.0",
+  "design_key": "cohort",
+  "design_label": "Cohort Study",
+  "name": "CASP Checklist: For Cohort Studies",
+  "version": "2024",
+  "citation_year": "2024",
+  "citation_example": "Critical Appraisal Skills Programme (2024). CASP (insert name of checklist i.e. qualitative studies Checklist.) [online] Available at: insert URL. Accessed: insert date accessed.",
+  "licence": "©CASP this work is licensed under the Creative Commons Attribution – Non-Commercial- Share A like. To view a copy of this licence, visit https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "attribution_note": "",
+  "preamble": "During critical appraisal, never make assumptions about what the researchers have done. If it is not possible to tell, use the “Can’t tell” response box. If you can’t tell, at best it means the researchers have not been explicit or transparent, but at worst it could mean the researchers have not undertaken a particular task or process. Once you’ve finished the critical appraisal, if there are a large number of “Can’t tell” responses, consider whether the findings of the study are trustworthy and interpret the results with caution.",
+  "source": {
+    "publisher": "Critical Appraisal Skills Programme (CASP)",
+    "file": "CASP-checklist-cohort-study-2024.pdf",
+    "sha256": "30354166876738fd67bb38d0bec6e08b9a908ed6c8c86243c636ea387d5c829d",
+    "page_count": 6,
+    "pdf_created": "20241021",
+    "pdf_title": ""
+  },
+  "items": [
+    {
+      "kind": "section",
+      "letter": "A",
+      "title": "Are the results valid?",
+      "page": 2
+    },
+    {
+      "kind": "question",
+      "id": "1",
+      "number": 1,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "A",
+      "section_title": "Are the results valid?",
+      "text": "Did the study address a clearly focused issue?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "text",
+          "text": "A question can be ‘focused’ in terms of",
+          "page": 2
+        },
+        {
+          "type": "bullet",
+          "text": "the population studied",
+          "page": 2
+        },
+        {
+          "type": "bullet",
+          "text": "the risk factors studied",
+          "page": 2
+        },
+        {
+          "type": "bullet",
+          "text": "is it clear whether the study tried to detect a beneficial or harmful effect",
+          "page": 2
+        },
+        {
+          "type": "bullet",
+          "text": "the outcomes considered",
+          "page": 2
+        }
+      ],
+      "supplementary": [],
+      "page": 2
+    },
+    {
+      "kind": "question",
+      "id": "2",
+      "number": 2,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "A",
+      "section_title": "Are the results valid?",
+      "text": "Was the cohort recruited in an acceptable way?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "bullet",
+          "text": "Look for selection bias which might compromise the generalisability of the findings:",
+          "page": 2
+        },
+        {
+          "type": "bullet",
+          "text": "was the cohort representative of a defined population",
+          "page": 2
+        },
+        {
+          "type": "bullet",
+          "text": "was there something special about the cohort",
+          "page": 2
+        },
+        {
+          "type": "bullet",
+          "text": "was everybody included who should have been",
+          "page": 2
+        }
+      ],
+      "supplementary": [],
+      "page": 2
+    },
+    {
+      "kind": "question",
+      "id": "3",
+      "number": 3,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "A",
+      "section_title": "Are the results valid?",
+      "text": "Was the exposure accurately measured to minimise bias?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "text",
+          "text": "Look for measurement or classification bias:",
+          "page": 2
+        },
+        {
+          "type": "bullet",
+          "text": "did they use subjective or objective measurements",
+          "page": 2
+        },
+        {
+          "type": "bullet",
+          "text": "do the measurements truly reflect what you want them to (have they been validated)",
+          "page": 2
+        },
+        {
+          "type": "bullet",
+          "text": "were all the subjects classified into exposure groups using the same procedure",
+          "page": 2
+        }
+      ],
+      "supplementary": [],
+      "page": 2
+    },
+    {
+      "kind": "question",
+      "id": "4",
+      "number": 4,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "A",
+      "section_title": "Are the results valid?",
+      "text": "Was the outcome accurately measured to minimise bias?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "text",
+          "text": "Look for measurement or classification bias:",
+          "page": 2
+        },
+        {
+          "type": "bullet",
+          "text": "did they use subjective or objective measurements",
+          "page": 2
+        },
+        {
+          "type": "bullet",
+          "text": "do the measurements truly reflect what you want them to (have they been validated)",
+          "page": 2
+        },
+        {
+          "type": "bullet",
+          "text": "has a reliable system been established for detecting all the cases (for measuring disease occurrence)",
+          "page": 2
+        },
+        {
+          "type": "bullet",
+          "text": "were the measurement methods similar in the different groups",
+          "page": 2
+        },
+        {
+          "type": "bullet",
+          "text": "were the subjects and/or the outcome assessor blinded to exposure (does this matter)",
+          "page": 2
+        }
+      ],
+      "supplementary": [],
+      "page": 2
+    },
+    {
+      "kind": "question",
+      "id": "5a",
+      "number": 5,
+      "sub_id": "a",
+      "parent_id": "5",
+      "section_letter": "A",
+      "section_title": "Are the results valid?",
+      "text": "Have the authors identified all important confounding factors?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "bullet",
+          "text": "list the ones you think might be important, and ones the author missed",
+          "page": 3
+        }
+      ],
+      "supplementary": [],
+      "page": 2
+    },
+    {
+      "kind": "question",
+      "id": "5b",
+      "number": 5,
+      "sub_id": "b",
+      "parent_id": "5",
+      "section_letter": "A",
+      "section_title": "Are the results valid?",
+      "text": "Have they taken account of the confounding factors in the design and/or analysis?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "bullet",
+          "text": "look for restriction in design, and techniques e.g. modelling, stratified-, regression-, or sensitivity analysis to correct, control or adjust for confounding factors",
+          "page": 3
+        }
+      ],
+      "supplementary": [],
+      "page": 3
+    },
+    {
+      "kind": "question",
+      "id": "6a",
+      "number": 6,
+      "sub_id": "a",
+      "parent_id": "6",
+      "section_letter": "A",
+      "section_title": "Are the results valid?",
+      "text": "Was the follow up of subjects complete enough?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "bullet",
+          "text": "the persons that are lost to follow-up may have different outcomes than those available for assessment",
+          "page": 3
+        },
+        {
+          "type": "bullet",
+          "text": "in an open or dynamic cohort, was there anything special about the outcome of the people leaving, or the exposure of the people entering the cohort",
+          "page": 3
+        }
+      ],
+      "supplementary": [],
+      "page": 3
+    },
+    {
+      "kind": "question",
+      "id": "6b",
+      "number": 6,
+      "sub_id": "b",
+      "parent_id": "6",
+      "section_letter": "A",
+      "section_title": "Are the results valid?",
+      "text": "Was the follow up of subjects long enough?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "bullet",
+          "text": "the good or bad effects should have had long enough to reveal themselves",
+          "page": 3
+        }
+      ],
+      "supplementary": [],
+      "page": 3
+    },
+    {
+      "kind": "section",
+      "letter": "B",
+      "title": "What are the results?",
+      "page": 3
+    },
+    {
+      "kind": "question",
+      "id": "7",
+      "number": 7,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "B",
+      "section_title": "What are the results?",
+      "text": "What are the results of this study?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "bullet",
+          "text": "what are the bottom line results",
+          "page": 3
+        },
+        {
+          "type": "bullet",
+          "text": "have they reported the rate or the proportion between the exposed/unexposed, the ratio/rate difference",
+          "page": 3
+        },
+        {
+          "type": "bullet",
+          "text": "how strong is the association between exposure and outcome (RR)",
+          "page": 3
+        },
+        {
+          "type": "bullet",
+          "text": "what is the absolute risk reduction (ARR)",
+          "page": 3
+        }
+      ],
+      "supplementary": [],
+      "page": 3
+    },
+    {
+      "kind": "question",
+      "id": "8",
+      "number": 8,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "B",
+      "section_title": "What are the results?",
+      "text": "How precise are the results?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "bullet",
+          "text": "look for the range of the confidence intervals, if given",
+          "page": 4
+        }
+      ],
+      "supplementary": [],
+      "page": 3
+    },
+    {
+      "kind": "question",
+      "id": "9",
+      "number": 9,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "B",
+      "section_title": "What are the results?",
+      "text": "Do you believe the results?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "bullet",
+          "text": "big effect is hard to ignore",
+          "page": 4
+        },
+        {
+          "type": "bullet",
+          "text": "can it be due to bias, chance or confounding",
+          "page": 4
+        },
+        {
+          "type": "bullet",
+          "text": "are the design and methods of this study sufficiently flawed to make the results unreliable",
+          "page": 4
+        },
+        {
+          "type": "bullet",
+          "text": "Bradford Hills criteria (e.g. time sequence, dose-response gradient, biological plausibility, consistency)",
+          "page": 4
+        }
+      ],
+      "supplementary": [],
+      "page": 4
+    },
+    {
+      "kind": "section",
+      "letter": "C",
+      "title": "Will the results help locally?",
+      "page": 4
+    },
+    {
+      "kind": "question",
+      "id": "10",
+      "number": 10,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "C",
+      "section_title": "Will the results help locally?",
+      "text": "Can the results be applied to the local population?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "bullet",
+          "text": "Is a cohort study the appropriate method to answer this question",
+          "page": 4
+        },
+        {
+          "type": "bullet",
+          "text": "If the subjects covered in this study could be sufficiently different from your population to cause concern",
+          "page": 4
+        },
+        {
+          "type": "bullet",
+          "text": "If your local setting is likely to differ much from that of the study",
+          "page": 4
+        },
+        {
+          "type": "bullet",
+          "text": "If you can quantify the local benefits and harms",
+          "page": 4
+        }
+      ],
+      "supplementary": [],
+      "page": 4
+    },
+    {
+      "kind": "question",
+      "id": "11",
+      "number": 11,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "C",
+      "section_title": "Will the results help locally?",
+      "text": "Do the results of this study fit with other available evidence?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "",
+      "guidance": [],
+      "supplementary": [],
+      "page": 4
+    },
+    {
+      "kind": "question",
+      "id": "12",
+      "number": 12,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "C",
+      "section_title": "Will the results help locally?",
+      "text": "What are the implications of this study for practice?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "bullet",
+          "text": "one observational study rarely provides sufficiently robust evidence to recommend changes to clinical practice or within health policy decision making",
+          "page": 4
+        },
+        {
+          "type": "bullet",
+          "text": "for certain questions, observational studies provide the only evidence",
+          "page": 4
+        },
+        {
+          "type": "bullet",
+          "text": "recommendations from observational studies are always stronger when supported by other evidence",
+          "page": 4
+        }
+      ],
+      "supplementary": [],
+      "page": 4
+    }
+  ],
+  "unparsed": [],
+  "validation": {
+    "status": "passed",
+    "errors": [],
+    "warnings": [],
+    "per_question": {
+      "1": "verified",
+      "2": "verified_primary_only",
+      "3": "verified_primary_only",
+      "4": "verified_primary_only",
+      "5a": "verified_primary_only",
+      "5b": "verified_primary_only",
+      "6a": "verified_primary_only",
+      "6b": "verified_primary_only",
+      "7": "verified",
+      "8": "verified",
+      "9": "verified",
+      "10": "verified_primary_only",
+      "11": "verified_primary_only",
+      "12": "verified_primary_only"
+    },
+    "stats": {
+      "sections": 3,
+      "questions_total": 14,
+      "questions_answerable": 14,
+      "questions_with_guidance": 13,
+      "notes": 0,
+      "strings_verified_independent": 60,
+      "strings_verified_primary_only": 10,
+      "response_box_groups_in_pdf": 14
+    }
+  }
+}

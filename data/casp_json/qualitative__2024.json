@@ -1,0 +1,449 @@
+{
+  "schema": "casp-checklist/1",
+  "extractor_version": "1.0",
+  "design_key": "qualitative",
+  "design_label": "Qualitative Study",
+  "name": "CASP Checklist: For Qualitative Research",
+  "version": "2024",
+  "citation_year": "2024",
+  "citation_example": "Critical Appraisal Skills Programme (2024). CASP (insert name of checklist i.e. systematic reviews with meta-analysis of randomised controlled trials (RCTs) Checklist.) [online] Available at: insert URL. Accessed: insert date accessed.",
+  "licence": "©CASP this work is licensed under the Creative Commons Attribution – Non-Commercial- Share A like. To view a copy of this licence, visit https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "attribution_note": "",
+  "preamble": "During critical appraisal, never make assumptions about what the researchers have done. If it is not possible to tell, use the “Can’t tell” response box. If you can’t tell, at best it means the researchers have not been explicit or transparent, but at worst it could mean the researchers have not undertaken a particular task or process. Once you’ve finished the critical appraisal, if there are a large number of “Can’t tell” responses, consider whether the findings of the study are trustworthy and interpret the results with caution.",
+  "source": {
+    "publisher": "Critical Appraisal Skills Programme (CASP)",
+    "file": "CASP-checklist-qualitative-2024.pdf",
+    "sha256": "e8722e341befb8a334adbf5d74e6af0f9701d800c60ce44fcc67e21bd44170dc",
+    "page_count": 6,
+    "pdf_created": "20241021",
+    "pdf_title": ""
+  },
+  "items": [
+    {
+      "kind": "section",
+      "letter": "A",
+      "title": "Are the results valid?",
+      "page": 2
+    },
+    {
+      "kind": "question",
+      "id": "1",
+      "number": 1,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "A",
+      "section_title": "Are the results valid?",
+      "text": "Was there a clear statement of the aims of the research?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "bullet",
+          "text": "what was the goal of the research?",
+          "page": 2
+        },
+        {
+          "type": "bullet",
+          "text": "why was it thought important?",
+          "page": 2
+        },
+        {
+          "type": "bullet",
+          "text": "its relevance",
+          "page": 2
+        }
+      ],
+      "supplementary": [],
+      "page": 2
+    },
+    {
+      "kind": "question",
+      "id": "2",
+      "number": 2,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "A",
+      "section_title": "Are the results valid?",
+      "text": "Is a qualitative methodology appropriate?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "bullet",
+          "text": "If the research seeks to interpret or illuminate the actions and/or subjective experiences of research participants",
+          "page": 2
+        },
+        {
+          "type": "bullet",
+          "text": "Is qualitative research the right methodology for addressing the research goal?",
+          "page": 2
+        }
+      ],
+      "supplementary": [],
+      "page": 2
+    },
+    {
+      "kind": "question",
+      "id": "3",
+      "number": 3,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "A",
+      "section_title": "Are the results valid?",
+      "text": "Was the research design appropriate to address the aims of the research?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "bullet",
+          "text": "if the researcher has justified the research design (e.g., have they discussed how they decided which method to use)",
+          "page": 2
+        }
+      ],
+      "supplementary": [],
+      "page": 2
+    },
+    {
+      "kind": "question",
+      "id": "4",
+      "number": 4,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "A",
+      "section_title": "Are the results valid?",
+      "text": "Was the recruitment strategy appropriate to the aims of the research?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "bullet",
+          "text": "If the researcher has explained how the participants were selected",
+          "page": 2
+        },
+        {
+          "type": "bullet",
+          "text": "If they explained why the participants they selected were the most appropriate to provide access to the type of knowledge sought by the study",
+          "page": 2
+        },
+        {
+          "type": "bullet",
+          "text": "If there are any discussions around recruitment (e.g. why some people chose not to take part)",
+          "page": 2
+        }
+      ],
+      "supplementary": [],
+      "page": 2
+    },
+    {
+      "kind": "question",
+      "id": "5",
+      "number": 5,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "A",
+      "section_title": "Are the results valid?",
+      "text": "Was the data collected in a way that addressed the research issue?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "bullet",
+          "text": "If the setting for the data collection was justified",
+          "page": 3
+        },
+        {
+          "type": "bullet",
+          "text": "If it is clear how data were collected (e.g. focus group, semi-structured interview etc.)",
+          "page": 3
+        },
+        {
+          "type": "bullet",
+          "text": "If the researcher has justified the methods chosen",
+          "page": 3
+        },
+        {
+          "type": "bullet",
+          "text": "If the researcher has made the methods explicit (e.g. for interview method, is there an indication of how interviews are conducted, or did they use a topic guide)",
+          "page": 3
+        },
+        {
+          "type": "bullet",
+          "text": "If methods were modified during the study. If so, has the researcher explained how and why",
+          "page": 3
+        },
+        {
+          "type": "bullet",
+          "text": "If the form of data is clear (e.g. tape recordings, video material, notes etc.)",
+          "page": 3
+        },
+        {
+          "type": "bullet",
+          "text": "If the researcher has discussed saturation of data",
+          "page": 3
+        }
+      ],
+      "supplementary": [],
+      "page": 3
+    },
+    {
+      "kind": "question",
+      "id": "6",
+      "number": 6,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "A",
+      "section_title": "Are the results valid?",
+      "text": "Has the relationship between researcher and participants been adequately considered?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "bullet",
+          "text": "If the researcher critically examined their own role, potential bias and influence during (a) formulation of the research questions (b) data collection, including sample recruitment and choice of location",
+          "page": 3
+        },
+        {
+          "type": "bullet",
+          "text": "How the researcher responded to events during the study and whether they considered the implications of any changes in the research design",
+          "page": 3
+        }
+      ],
+      "supplementary": [],
+      "page": 3
+    },
+    {
+      "kind": "section",
+      "letter": "B",
+      "title": "What are the results?",
+      "page": 3
+    },
+    {
+      "kind": "question",
+      "id": "7",
+      "number": 7,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "B",
+      "section_title": "What are the results?",
+      "text": "Have ethical issues been taken into consideration?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "bullet",
+          "text": "If there are sufficient details of how the research was explained to participants for the reader to assess whether ethical standards were maintained",
+          "page": 3
+        },
+        {
+          "type": "bullet",
+          "text": "If the researcher has discussed issues raised by the study (e.g. issues around informed consent or confidentiality or how they have handled the effects of the study on the participants during and after the study)",
+          "page": 3
+        },
+        {
+          "type": "bullet",
+          "text": "If approval has been sought from the ethics committee",
+          "page": 3
+        }
+      ],
+      "supplementary": [],
+      "page": 3
+    },
+    {
+      "kind": "question",
+      "id": "8",
+      "number": 8,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "B",
+      "section_title": "What are the results?",
+      "text": "Was the data analysis sufficiently rigorous?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "bullet",
+          "text": "If there is an in-depth description of the analysis process",
+          "page": 4
+        },
+        {
+          "type": "bullet",
+          "text": "If thematic analysis is used. If so, is it clear how the categories/themes were derived from the data",
+          "page": 4
+        },
+        {
+          "type": "bullet",
+          "text": "Whether the researcher explains how the data presented were selected from the original sample to demonstrate the analysis process",
+          "page": 4
+        },
+        {
+          "type": "bullet",
+          "text": "If sufficient data are presented to support the findings",
+          "page": 4
+        },
+        {
+          "type": "bullet",
+          "text": "To what extent contradictory data are taken into account",
+          "page": 4
+        },
+        {
+          "type": "bullet",
+          "text": "Whether the researcher critically examined their own role, potential bias and influence during analysis and selection of data for presentation",
+          "page": 4
+        }
+      ],
+      "supplementary": [],
+      "page": 4
+    },
+    {
+      "kind": "question",
+      "id": "9",
+      "number": 9,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "B",
+      "section_title": "What are the results?",
+      "text": "Is there a clear statement of findings?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "bullet",
+          "text": "If the findings are explicit",
+          "page": 4
+        },
+        {
+          "type": "bullet",
+          "text": "If there is adequate discussion of the evidence both for and against the researcher’s arguments",
+          "page": 4
+        },
+        {
+          "type": "bullet",
+          "text": "If the researcher has discussed the credibility of their findings (e.g. triangulation, respondent validation, more than one analyst)",
+          "page": 4
+        },
+        {
+          "type": "bullet",
+          "text": "If the findings are discussed in relation to the original research question",
+          "page": 4
+        }
+      ],
+      "supplementary": [],
+      "page": 4
+    },
+    {
+      "kind": "section",
+      "letter": "C",
+      "title": "Will the results help locally?",
+      "page": 4
+    },
+    {
+      "kind": "question",
+      "id": "10",
+      "number": 10,
+      "sub_id": "",
+      "parent_id": "",
+      "section_letter": "C",
+      "section_title": "Will the results help locally?",
+      "text": "How valuable is the research?",
+      "is_answerable": true,
+      "response_options": [
+        "Yes",
+        "No",
+        "Can’t Tell"
+      ],
+      "guidance_label": "CONSIDER:",
+      "guidance": [
+        {
+          "type": "bullet",
+          "text": "If the researcher discusses the contribution the study makes to existing knowledge or understanding (e.g., do they consider the findings in relation to current practice or policy, or relevant research-based literature",
+          "page": 4
+        },
+        {
+          "type": "bullet",
+          "text": "If they identify new areas where research is necessary",
+          "page": 4
+        },
+        {
+          "type": "bullet",
+          "text": "If the researchers have discussed whether or how the findings can be transferred to other populations or considered other ways the research may be used",
+          "page": 4
+        }
+      ],
+      "supplementary": [],
+      "page": 4
+    }
+  ],
+  "unparsed": [],
+  "validation": {
+    "status": "passed",
+    "errors": [],
+    "warnings": [],
+    "per_question": {
+      "1": "verified_primary_only",
+      "2": "verified",
+      "3": "verified_primary_only",
+      "4": "verified_primary_only",
+      "5": "verified_primary_only",
+      "6": "verified_primary_only",
+      "7": "verified_primary_only",
+      "8": "verified",
+      "9": "verified",
+      "10": "verified"
+    },
+    "stats": {
+      "sections": 3,
+      "questions_total": 10,
+      "questions_answerable": 10,
+      "questions_with_guidance": 10,
+      "notes": 0,
+      "strings_verified_independent": 51,
+      "strings_verified_primary_only": 6,
+      "response_box_groups_in_pdf": 10
+    }
+  }
+}

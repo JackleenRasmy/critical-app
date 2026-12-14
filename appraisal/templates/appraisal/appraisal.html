@@ -1,0 +1,109 @@
+{% extends "appraisal/base.html" %}{% load appraisal_extras %}
+{% block title %}{{ pub.display_title|truncatechars:70 }} — {{ app_name }}{% endblock %}
+{% block body %}
+<section class="folio">
+  <div class="wrap folio__in">
+    <div>
+      <span class="eyebrow">Appraisal Nº {{ appraisal.pk }}{% if appraisal.checklist %} · {{ appraisal.checklist.design_label }}{% endif %}</span>
+      <h1>{{ pub.display_title }}</h1>
+      <div class="folio__cite">
+        {% if pub.authors %}{{ pub.authors|slice:":6"|join:", " }}{% if pub.authors|length > 6 %} et al.{% endif %}<br>{% endif %}
+        {% if pub.journal %}<i>{{ pub.journal }}</i>{% endif %}{% if pub.year %} · {{ pub.year }}{% endif %}{% if pub.doi %} · DOI {{ pub.doi }}{% endif %}{% if pub.pmid %} · PMID {{ pub.pmid }}{% endif %}
+        {% if not pub.journal and not pub.year and not pub.doi %}{{ pub.original_name }}{% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+{% if appraisal.is_busy %}
+  <section class="progress" data-status-url="{% url 'appraisal_status' appraisal.pk %}">
+    <span class="eyebrow">Analysis in progress</span>
+    <h2 data-detail>{{ appraisal.stage_detail|default:"Starting" }}</h2>
+    <p class="muted">The publication is analysed in stages. This usually takes a few minutes; you can leave this page and return.</p>
+    <div class="bar"><i data-bar style="width: {{ appraisal.progress|default:4 }}%"></i></div>
+    <ol class="stages">
+      <li data-stage="ingest" class="{% if 'ingest' in appraisal.completed_stages %}is-done{% endif %}">Read the publication: text, tables, figure captions</li>
+      <li data-stage="profile" class="{% if 'profile' in appraisal.completed_stages %}is-done{% endif %}">Identify bibliographic details, study design and sections</li>
+      <li data-stage="summary" class="{% if 'summary' in appraisal.completed_stages %}is-done{% endif %}">Write the structured study summary</li>
+      <li data-stage="casp" class="{% if 'casp' in appraisal.completed_stages %}is-done{% endif %}">Complete the CASP checklist from the database</li>
+      <li data-stage="scoring" class="{% if 'scoring' in appraisal.completed_stages %}is-done{% endif %}">Score each publication section</li>
+      <li data-stage="synthesis" class="{% if 'synthesis' in appraisal.completed_stages %}is-done{% endif %}">Write strengths, limitations, bias and clinical relevance</li>
+    </ol>
+  </section>
+
+{% elif appraisal.status == 'failed' %}
+  <section class="progress">
+    <span class="eyebrow" style="color:var(--red)">Analysis stopped</span>
+    <h2>The appraisal could not be completed</h2>
+    <div class="notice notice--error">{{ appraisal.error }}</div>
+    <p class="muted">Completed stages are kept. Retrying resumes from the stage that failed; nothing has been invented to fill the gap.</p>
+    <div class="actions">
+      <form method="post" action="{% url 'retry' appraisal.pk %}">{% csrf_token %}<button class="btn">Retry from the failed stage</button></form>
+      <form method="post" action="{% url 'delete_appraisal' appraisal.pk %}" data-confirm="Delete this appraisal and its uploaded file?">{% csrf_token %}<button class="btn btn--danger">Delete appraisal</button></form>
+    </div>
+  </section>
+
+{% elif appraisal.status == 'needs_design' %}
+  <section class="progress" style="max-width:820px">
+    <span class="eyebrow">Your confirmation is needed</span>
+    <h2>Which study design does this publication report?</h2>
+    {% if appraisal.design_key == 'other' %}
+      <p>The AI judged that this publication does not match any study design covered by the available CASP checklists
+        ({{ appraisal.design_description }}). Choose the closest checklist only if it genuinely applies.</p>
+    {% else %}
+      <p>The AI's classification is below the confidence required to proceed automatically
+        ({{ appraisal.design_confidence|pct }}; threshold {{ threshold|pct }}). Confirm or correct it before the checklist is applied.</p>
+    {% endif %}
+    <dl class="facts">
+      <dt>AI description</dt><dd>{{ appraisal.design_description|default:"—" }}</dd>
+      <dt>AI reasoning</dt><dd class="prose">{{ appraisal.design_rationale|default:"—" }}</dd>
+      {% if appraisal.design_alternatives %}<dt>Alternatives</dt><dd>{% for alt in appraisal.design_alternatives %}<b>{{ alt.design_key }}</b> — {{ alt.reason }}<br>{% endfor %}</dd>{% endif %}
+    </dl>
+    {% evidence_list appraisal.design_evidence appraisal.pk %}
+    <form method="post" action="{% url 'confirm_design' appraisal.pk %}">
+      {% csrf_token %}
+      <label class="field" for="dk">Study design and checklist</label>
+      <select id="dk" name="design_key" required>
+        <option value="">Select the study design</option>
+        {% for d in designs %}<option value="{{ d.design_key }}" {% if d.design_key == appraisal.design_key %}selected{% endif %}>{{ d.label }} — {{ d.checklist }} ({{ d.version }})</option>{% endfor %}
+      </select>
+      <div class="actions"><button class="btn btn--accent">Confirm design and continue</button>
+        <a class="btn btn--ghost" href="{% url 'publication_file' appraisal.pk %}" target="_blank" rel="noopener">Open the PDF</a></div>
+    </form>
+  </section>
+
+{% else %}
+  <div class="desk">
+    <aside class="rail">
+      <ol>{% for key, label in tabs %}<li><a href="{% url 'appraisal' appraisal.pk key %}" class="{% if key == tab %}is-on{% endif %}">{{ label }}</a></li>{% endfor %}</ol>
+      <dl class="rail__meta">
+        <dt>Checklist</dt><dd>{{ appraisal.checklist.name }}<br>version {{ appraisal.checklist.version }}</dd>
+        <dt>Evidence</dt><dd>{{ report.evidence_stats.supported }} of {{ report.evidence_stats.total }} quotations verified in the source{% if report.evidence_stats.unverified %}; <span style="color:var(--red)">{{ report.evidence_stats.unverified }} not found</span>{% endif %}</dd>
+        <dt>Human review</dt><dd>{{ report.status.human_items }} of {{ report.status.total_items }} items</dd>
+        <dt>Source</dt><dd><a href="{% url 'publication_file' appraisal.pk %}" target="_blank" rel="noopener">Open the PDF</a> · {{ pub.page_count }} pages</dd>
+      </dl>
+    </aside>
+    <div>
+      {% if appraisal.error %}<div class="notice notice--error">{{ appraisal.error }}</div>{% endif %}
+      {% if appraisal.is_approved and tab != 'report' %}<div class="notice notice--success">This report is approved. Reopen the review on the Final report page to make changes.</div>{% endif %}
+      {% if tab == 'overview' %}{% include "appraisal/tab_overview.html" %}
+      {% elif tab == 'summary' %}{% include "appraisal/tab_summary.html" %}
+      {% elif tab == 'casp' %}{% include "appraisal/tab_casp.html" %}
+      {% elif tab == 'scores' %}{% include "appraisal/tab_scores.html" %}
+      {% else %}{% include "appraisal/tab_report.html" %}{% endif %}
+    </div>
+  </div>
+{% endif %}
+</main>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" data-pdf="{% url 'publication_file' appraisal.pk %}" aria-label="Evidence in context">
+  <div class="drawer__head">
+    <div><span class="eyebrow">Evidence in context</span><h3 data-drawer-title>Page</h3></div>
+    <div class="actions" style="margin:0"><a class="btn btn--ghost btn--sm" data-drawer-pdf target="_blank" rel="noopener" href="#">Open PDF at this page</a>
+      <button class="btn btn--ghost btn--sm" type="button" data-drawer-close>Close</button></div>
+  </div>
+  <div class="drawer__body" data-drawer-body></div>
+</aside>
+{% endblock %}

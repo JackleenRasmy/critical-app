@@ -1,0 +1,5 @@
+<form method="post" action="{% url 'edit_text' appraisal.pk 'synthesis' key %}" id="f-{{ key }}">{% csrf_token %}
+  <label class="field" for="t-{{ key }}">{{ label }}</label>
+  <textarea id="t-{{ key }}" name="text">{{ value }}</textarea>
+  <div class="actions" style="margin-top:6px"><button class="btn btn--sm">Save as human-edited</button></div>
+</form>

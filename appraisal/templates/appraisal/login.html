@@ -1,0 +1,69 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · {{ app_name }}</title>
+  <link rel="stylesheet" href="{% static 'appraisal/app.css' %}">
+</head>
+<body class="gate">
+<main class="gate__in">
+  <section class="gate__lead">
+    <a class="brand" href="{% url 'login' %}">
+      <span class="brand__mark">Critical <em>Appraisal</em></span>
+      <span class="brand__sub">AI Assistant · Evidence Review</span>
+    </a>
+    <div>
+      <span class="eyebrow">For medical advisors and clinical researchers</span>
+      <h1>Appraise a publication against its <em>CASP checklist</em>, with every answer traced to the page.</h1>
+      <ul class="gate__points">
+        <li>Original CASP wording, validated against the source checklists</li>
+        <li>Evidence quoted from the publication and checked against its text</li>
+        <li>AI drafts, reviewed and approved by you</li>
+      </ul>
+    </div>
+    <p class="gate__foot">Assessments are AI-generated drafts for review by a qualified reviewer. The scores are defined by this application; they are not an official CASP score or a validated quality scale.</p>
+  </section>
+
+  <section class="gate__form">
+    <form method="post" action="{% url 'login' %}" novalidate>
+      {% csrf_token %}
+      <img class="gate__logo" src="{% static 'appraisal/img/clinmax-logo.png' %}" alt="ClinMax" width="141" height="30">
+      <input type="hidden" name="next" value="{{ next }}">
+      {% comment %} <span class="eyebrow">Restricted access</span> {% endcomment %}
+      <h2>Sign in</h2>
+
+      {% if form.errors %}
+        <div class="notice notice--error" role="alert">The username or password is not correct. Check both and try again; the password is case-sensitive.</div>
+      {% elif next and next != "/" %}
+        <div class="notice notice--info" role="status">Sign in to continue to the page you asked for.</div>
+      {% endif %}
+
+      <label class="field" for="id_username">Username</label>
+      <input id="id_username" type="text" name="username" value="{{ form.username.value|default:'' }}"
+             autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus>
+
+      <label class="field" for="id_password">Password</label>
+      <div class="gate__pw">
+        <input id="id_password" type="password" name="password" autocomplete="current-password" required>
+        <button type="button" class="btn btn--ghost btn--sm" id="pw-toggle" aria-pressed="false" aria-controls="id_password">Show</button>
+      </div>
+
+      <button type="submit" class="btn gate__submit">Sign in</button>
+      {% comment %} <p class="gate__help">Accounts are created by the application administrator. Contact them if you need access or have forgotten your password.</p> {% endcomment %}
+    </form>
+  </section>
+</main>
+<script>
+  (function () {
+    var b = document.getElementById("pw-toggle"), p = document.getElementById("id_password");
+    b.addEventListener("click", function () {
+      var show = p.type === "password";
+      p.type = show ? "text" : "password";
+      b.textContent = show ? "Hide" : "Show";
+      b.setAttribute("aria-pressed", show ? "true" : "false");
+    });
+  })();
+</script>
+</body>
+</html>
