@@ -221,21 +221,48 @@ class Runner:
             return True
         return False
 
+    def _summary_fields(self, recheck=None) -> dict:
+        block, schema = prompts.summary_task(self.design_label, recheck)
+        data, usage = self._call("structured summary" + (" second search" if recheck else ""), block, schema)
+        self._add_usage(usage)
+        out = {}
+        for key, f in (data.get("fields") or {}).items():
+            text = (f.get("text") or "").strip()
+            out[key] = {"text": text, "reported": bool(f.get("reported")) and bool(text),
+                        "evidence": ev.verify_list(f.get("evidence"), self.index)}
+        return out
+
     def summary(self):
         self._stage("summary")
-        block, schema = prompts.summary_task(self.design_label)
-        data, usage = self._call("structured summary", block, schema)
-        self._add_usage(usage)
-        got = {f["key"]: f for f in data["fields"]}
+        got = self._summary_fields()
+
+        def supported(f):
+            return bool(f and f["reported"] and any(e["verification"] != "unverified" for e in f["evidence"]))
+
+        # Fields that came back empty, "not reported" or without a real quotation get one targeted second search.
+        weak = [k for k, _ in prompts.SUMMARY_FIELDS if not supported(got.get(k))]
+        notes = {}
+        if weak:
+            try:
+                second = self._summary_fields(weak)
+            except LLMError as exc:  # the first answer is still usable
+                log.warning("Second summary search failed for appraisal %s: %s", self.ap.pk, exc)
+                second = {}
+                notes = {k: "A second search of the publication could not be completed. Check this field yourself."
+                         for k in weak}
+            for key in weak:
+                old, new = got.get(key), second.get(key)
+                if new and new["text"] and (supported(new) or not old or not old["text"]):
+                    got[key] = new
         fields = []
         for key, label in prompts.SUMMARY_FIELDS:
             f = got.get(key)
-            if not f:
+            if not f or not f["text"]:
                 fields.append({"key": key, "label": label, "text": "", "reported": False, "evidence": [],
-                               "note": "The AI did not return this field."})
+                               "note": notes.get(key) or "The AI did not return this field, also when asked again. "
+                                                         "Regenerate the summary or fill it in yourself."})
                 continue
-            fields.append({"key": key, "label": label, "text": f["text"].strip(), "reported": bool(f["reported"]),
-                           "evidence": ev.verify_list(f["evidence"], self.index), "note": ""})
+            fields.append(dict(f, key=key, label=label, note=notes.get(key, "")))
         self.ap.summary = {"fields": fields}
         self._set_part("summary", "ai")
         self._done("summary")

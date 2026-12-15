@@ -1,4 +1,4 @@
-// AI Critical Appraisal Assistant — progressive enhancement only; every action also works as a plain form post.
+// CritiQ — progressive enhancement only; every action also works as a plain form post.
 (function () {
   "use strict";
 

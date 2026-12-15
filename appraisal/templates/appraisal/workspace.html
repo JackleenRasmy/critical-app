@@ -4,7 +4,7 @@
   <section class="hero hero--solo">
     <form class="panel" method="post" enctype="multipart/form-data">
       {% csrf_token %}
-      <div class="panel__head"><h2>New appraisal</h2><span class="muted small">PDF · up to {{ max_mb }} MB</span></div>
+      <div class="panel__head"><h2>New appraisal</h2>{% if max_mb %}<span class="muted small">Up to {{ max_mb }} MB</span>{% endif %}</div>
       <label class="drop" data-drop>
         <input type="file" name="publication" accept="application/pdf,.pdf" required>
         <span class="drop__title">Place the publication here</span>

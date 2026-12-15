@@ -181,7 +181,7 @@ def build_pdf(report: dict) -> bytes:
         canvas.saveState()
         canvas.setFont("AppSans", 6.8)
         canvas.setFillColor(colors.HexColor(MUTED))
-        canvas.drawString(2.1 * cm, A4[1] - 1.25 * cm, "AI Critical Appraisal Assistant")
+        canvas.drawString(2.1 * cm, A4[1] - 1.25 * cm, "CritiQ")
         canvas.setStrokeColor(rule)
         canvas.line(2.1 * cm, 1.5 * cm, A4[0] - 2.1 * cm, 1.5 * cm)
         canvas.drawRightString(A4[0] - 2.1 * cm, 1.1 * cm, f"Page {doc.page}")
@@ -190,7 +190,7 @@ def build_pdf(report: dict) -> bytes:
     buf = io.BytesIO()
     doc = SimpleDocTemplate(buf, pagesize=A4, leftMargin=2.1 * cm, rightMargin=2.1 * cm, topMargin=1.9 * cm,
                             bottomMargin=2.0 * cm, title=f"Critical appraisal — {report['publication']['title'][:120]}",
-                            author="AI Critical Appraisal Assistant")
+                            author="CritiQ")
     doc.build(flow, onFirstPage=decorate, onLaterPages=decorate)
     return buf.getvalue()
 
@@ -335,7 +335,7 @@ def build_docx(report: dict) -> bytes:
             doc.add_page_break()
 
     doc.core_properties.title = f"Critical appraisal — {report['publication']['title'][:200]}"
-    doc.core_properties.author = "AI Critical Appraisal Assistant"
+    doc.core_properties.author = "CritiQ"
     buf = io.BytesIO()
     doc.save(buf)
     return buf.getvalue()

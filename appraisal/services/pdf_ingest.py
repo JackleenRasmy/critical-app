@@ -39,7 +39,7 @@ def validate_upload(uploaded, max_mb: int) -> None:
         raise PdfError("Only PDF files are accepted.")
     if uploaded.size == 0:
         raise PdfError("The uploaded file is empty.")
-    if uploaded.size > max_mb * 1024 * 1024:
+    if max_mb and uploaded.size > max_mb * 1024 * 1024:  # 0 = no limit
         raise PdfError(f"The file is larger than the {max_mb} MB limit.")
     head = uploaded.read(1024)
     uploaded.seek(0)

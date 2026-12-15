@@ -90,9 +90,8 @@ class FakeLLM:
                                           ("limitations", 3), ("conclusion", 99)]],
             }
         elif "fields" in props:
-            keys = props["fields"]["items"]["properties"]["key"]["enum"]
-            data = {"fields": [{"key": k, "text": f"Summary of {k}.", "reported": k != "safety",
-                                "evidence": [Q_RESULT]} for k in keys]}
+            data = {"fields": {k: {"text": f"Summary of {k}.", "reported": k != "safety", "evidence": [Q_RESULT]}
+                               for k in props["fields"]["properties"]}}
         elif "answers" in props:
             ids = props["answers"]["items"]["properties"]["question_id"]["enum"]
             answers = []

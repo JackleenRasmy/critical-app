@@ -514,3 +514,83 @@ class OpenAIReasoningFallbackTests(OpenAIBackendTests):
         (data, _), calls = self.run_call(_openai_response('{"a": "again"}'))
         self.assertNotIn("reasoning", calls[0].kwargs)   # remembered: no second failed request
         llm_openai._no_reasoning.clear()
+
+
+class SummarySecondSearchTests(TestCase):
+    def run_summary(self, first, second):
+        from types import SimpleNamespace as NS
+        from appraisal.services import prompts
+        from appraisal.services.llm import LLMError
+        from appraisal.tests.fixtures import Q_RESULT, publication_pdf
+        from appraisal.services import pdf_ingest
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "p.pdf"
+            path.write_bytes(publication_pdf())
+            pages = pdf_ingest.ingest(path)["pages"]
+        good = {"text": "Found.", "reported": True, "evidence": [Q_RESULT]}
+        calls = []
+
+        def call(name, block, schema, effort=None):
+            keys = list(schema["properties"]["fields"]["properties"])
+            self.assertEqual(schema["properties"]["fields"]["required"], keys)
+            calls.append(keys)
+            special = first if len(calls) == 1 else second
+            if special is None:
+                raise LLMError("down")
+            return {"fields": {k: special.get(k, good) for k in keys if special.get(k, good)}}, {}
+
+        ap = NS(pk=1, summary={})
+        runner = NS(ap=ap, design_label="RCT", index=evidence.PageIndex(pages), _call=call, _stage=lambda *a: None,
+                    _add_usage=lambda u: None, _set_part=lambda *a: None, _done=lambda *a: None)
+        runner._summary_fields = lambda recheck=None: agent.Runner._summary_fields(runner, recheck)
+        agent.Runner.summary(runner)
+        self.assertEqual(calls[0], [k for k, _ in prompts.SUMMARY_FIELDS])
+        return {f["key"]: f for f in ap.summary["fields"]}, calls
+
+    def test_weak_fields_are_searched_again(self):
+        from appraisal.tests.fixtures import Q_FABRICATED
+        absent = {"text": "No safety data.", "reported": False, "evidence": []}
+        first = {"statistical_methods": {"text": "", "reported": True, "evidence": []}, "safety": absent,
+                 "outcomes": {"text": "Original.", "reported": True, "evidence": [Q_FABRICATED]}}
+        fields, calls = self.run_summary(first, {})
+        self.assertEqual(calls[1], ["outcomes", "statistical_methods", "safety"])
+        for key in calls[1]:
+            self.assertEqual((fields[key]["text"], fields[key]["reported"]), ("Found.", True), key)
+
+    def test_absent_information_stays_absent(self):
+        from appraisal.tests.fixtures import Q_FABRICATED
+        absent = {"text": "No safety data.", "reported": False, "evidence": []}
+        invented = {"text": "Invented.", "reported": True, "evidence": [Q_FABRICATED]}
+        fields, _ = self.run_summary({"safety": absent}, {"safety": invented})
+        self.assertEqual((fields["safety"]["text"], fields["safety"]["reported"]), ("No safety data.", False))
+
+    def test_failed_second_search_keeps_the_first_answer(self):
+        absent = {"text": "No safety data.", "reported": False, "evidence": []}
+        fields, _ = self.run_summary({"safety": absent}, None)
+        self.assertEqual(fields["safety"]["text"], "No safety data.")
+        self.assertIn("could not be completed", fields["safety"]["note"])
+
+
+class UploadSizeTests(TestCase):
+    def test_zero_means_no_size_limit(self):
+        from appraisal.services import pdf_ingest
+        big = SimpleUploadedFile("big.pdf", b"%PDF-1.7 test")
+        big.size = 500 * 1024 * 1024
+        pdf_ingest.validate_upload(big, 0)
+        with self.assertRaisesRegex(pdf_ingest.PdfError, "larger than the 30 MB"):
+            pdf_ingest.validate_upload(big, 30)
+
+    def test_form_accepts_a_file_over_the_old_limit(self):
+        from appraisal.tests.fixtures import publication_pdf
+        call_command("load_casp", "--from-json", verbosity=0, stdout=io.StringIO())
+        self.client.force_login(get_user_model().objects.create_user("big", password="pw"))
+        # 32 MB: a valid PDF padded with trailing comment bytes.
+        body = publication_pdf() + b"\n%" + b"0" * (32 * 1024 * 1024)
+        import tempfile
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp, \
+                override_settings(MEDIA_ROOT=tmp, MAX_UPLOAD_MB=0), mock.patch("appraisal.services.agent.start"):
+            self.assertNotContains(self.client.get("/"), "up to")
+            self.client.post("/", {"publication": SimpleUploadedFile("big.pdf", body)})
+        self.assertEqual(Appraisal.objects.count(), 1)
+        self.assertGreater(Appraisal.objects.get().publication.size_bytes, 32 * 1024 * 1024)

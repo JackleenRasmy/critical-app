@@ -1,4 +1,4 @@
-"""Django settings for the AI Critical Appraisal Assistant."""
+"""Django settings for CritiQ."""
 import os
 from pathlib import Path
 
@@ -93,8 +93,10 @@ SESSION_COOKIE_HTTPONLY = True
 # Turn on when the application is served over HTTPS.
 SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = env_bool("COOKIE_SECURE", False)
 
-MAX_UPLOAD_MB = int(os.environ.get("MAX_UPLOAD_MB", "30"))
-DATA_UPLOAD_MAX_MEMORY_SIZE = MAX_UPLOAD_MB * 1024 * 1024
+# Publication size limit in MB; 0 means no limit.
+MAX_UPLOAD_MB = int(os.environ.get("MAX_UPLOAD_MB", "0"))
+# Limits form fields only, not uploaded files.
+DATA_UPLOAD_MAX_MEMORY_SIZE = 30 * 1024 * 1024
 FILE_UPLOAD_MAX_MEMORY_SIZE = 5 * 1024 * 1024
 
 # --- Critical appraisal configuration --------------------------------------

@@ -1,4 +1,4 @@
-# AI Critical Appraisal Assistant
+# CritiQ
 
 A Django application that appraises a medical publication against the matching
 CASP checklist. A reviewer uploads a PDF; the application identifies the study
@@ -184,7 +184,7 @@ The main ones:
 | `APPRAISAL_ATTACH_PDF` | `true` | OpenAI and Claude: send the PDF itself as well as the text |
 | `APPRAISAL_REFUSAL_FALLBACK` | `default` | Claude only: re-run a declined request on a fallback model; `off` disables |
 | `DESIGN_CONFIDENCE_THRESHOLD` | `0.75` | Below this the user confirms the design |
-| `MAX_UPLOAD_MB` | `30` | Upload size limit |
+| `MAX_UPLOAD_MB` | `0` | Upload size limit in MB; `0` means no limit |
 
 Before any use beyond a single machine, set `DJANGO_SECRET_KEY`,
 `DJANGO_DEBUG=false` and `DJANGO_ALLOWED_HOSTS`, serve the application over

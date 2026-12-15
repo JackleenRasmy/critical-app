@@ -46,7 +46,7 @@ RATING_LABELS = {
 RATING_VALUES = {"met": 1.0, "partially_met": 0.5, "not_met": 0.0, "not_reported": 0.0}
 
 DISCLAIMER = (
-    "This is an AI-generated assessment produced by the AI Critical Appraisal Assistant. The section scores and "
+    "This is an AI-generated assessment produced by CritiQ. The section scores and "
     "the overall publication score are application-defined quality indicators: they are not an official CASP "
     "score, CASP does not issue numerical scores, and this is not a validated quality scale. Scores must be "
     "interpreted by a qualified reviewer alongside the evidence quoted from the publication."

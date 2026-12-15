@@ -4,8 +4,8 @@ from django.contrib import admin
 from django.contrib.auth import views as auth_views
 from django.urls import include, path
 
-admin.site.site_header = "AI Critical Appraisal Assistant — Administration"
-admin.site.site_title = "Critical Appraisal Admin"
+admin.site.site_header = "CritiQ — Administration"
+admin.site.site_title = "CritiQ Admin"
 
 urlpatterns = [
     path("admin/", admin.site.urls),

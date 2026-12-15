@@ -147,22 +147,50 @@ are usually part of the Discussion: report where the limitations text is, or mar
 
 
 # --- 2. Structured summary --------------------------------------------------
-def summary_task(design_label: str) -> tuple[dict, dict]:
-    fields = "\n".join(f"- {k}: {label}" for k, label in SUMMARY_FIELDS)
+SUMMARY_GUIDANCE = {
+    "background_objectives": "the problem addressed and the stated aim, objective or hypothesis",
+    "design_methodology": "design, centres, period, randomisation or blinding, data sources, follow-up",
+    "population_sample": "who was studied, numbers screened, enrolled and analysed, sample size calculation",
+    "eligibility": "inclusion and exclusion criteria; for a review, the study selection criteria",
+    "interventions_comparators": "interventions or exposures with dose and duration, and what they were compared with",
+    "outcomes": "primary and secondary outcomes or endpoints and how and when they were measured",
+    "statistical_methods": "tests and models, effect measures, confidence intervals and significance level, analysis "
+                           "sets (e.g. intention-to-treat), handling of missing data, subgroup and sensitivity "
+                           "analyses, heterogeneity and pooling models in a meta-analysis, software. This is often "
+                           "the last part of the Methods without its own heading, and also in the Abstract and table "
+                           "footnotes",
+    "main_findings": "results for the primary outcome first, then the others, with the figures as printed",
+    "safety": "adverse events, serious adverse events, side effects, tolerability, hypoglycaemia or other named "
+              "harms, withdrawals due to adverse events, deaths. Look in the Results, Discussion, Abstract and "
+              "tables, not only under a safety heading. An outcome that the study measures as its efficacy or main "
+              "endpoint is not by itself a safety finding",
+    "authors_conclusions": "what the authors conclude, including their own caveats",
+}
+
+
+def summary_task(design_label: str, recheck: list | None = None) -> tuple[dict, dict]:
+    """``recheck``: field keys to search for again after an incomplete first answer."""
+    chosen = [(k, label) for k, label in SUMMARY_FIELDS if not recheck or k in recheck]
+    fields = "\n".join(f"- {k} ({label}): {SUMMARY_GUIDANCE[k]}." for k, label in chosen)
+    again = ("""
+
+This is a SECOND, TARGETED SEARCH. A first reading left these fields empty, marked them as not reported, or gave no \
+quotation. Read every page again for them, including tables, footnotes and the abstract. If the information really \
+is absent, say so; do not invent it.""" if recheck else "")
     prompt = f"""TASK: Write the structured scientific summary of this publication (study design: {design_label}).
 
-Return one entry for each of these fields, in this order:
+Complete every one of these fields:
 {fields}
 
-For each field write a factual summary of what the publication reports: concrete numbers, definitions, time \
-points, effect estimates with confidence intervals and p values as printed. Do not evaluate quality here. Set \
-`reported` to false and explain in `text` what is absent when the publication does not report the item (for \
-example no comparator in a single-arm study, or no safety data); do not fill the gap with assumptions. Give the \
-quotations that the summary rests on."""
-    schema = _obj({"fields": {"type": "array", "items": _obj({
-        "key": {"type": "string", "enum": [k for k, _ in SUMMARY_FIELDS]},
-        "text": STR, "reported": {"type": "boolean"}, "evidence": EVIDENCE})}})
-    return _task(prompt), schema
+For each field first search the whole publication and copy the relevant quotations into `evidence`, then write \
+`text`: a factual summary of what the publication reports, with concrete numbers, definitions, time points, effect \
+estimates with confidence intervals and p values as printed. Do not evaluate quality here. Every field that is \
+reported needs at least one quotation. Set `reported` to false only after checking all pages, and then explain in \
+`text` what is absent (for example no comparator in a single-arm study, or no safety data); do not fill the gap with \
+assumptions. If the item is reported only partly, set `reported` to true and say what is missing.{again}"""
+    entry = _obj({"evidence": EVIDENCE, "reported": {"type": "boolean"}, "text": STR})
+    # One required property per field, so that the model cannot leave a field out.
+    return _task(prompt), _obj({"fields": _obj({k: entry for k, _ in chosen})})
 
 
 # --- 3. CASP checklist ------------------------------------------------------

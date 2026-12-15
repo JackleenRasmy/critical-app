@@ -20,7 +20,6 @@
   <section class="progress" data-status-url="{% url 'appraisal_status' appraisal.pk %}">
     <span class="eyebrow">Analysis in progress</span>
     <h2 data-detail>{{ appraisal.stage_detail|default:"Starting" }}</h2>
-    <p class="muted">The publication is analysed in stages. This usually takes a few minutes; you can leave this page and return.</p>
     <div class="bar"><i data-bar style="width: {{ appraisal.progress|default:4 }}%"></i></div>
     <ol class="stages">
       <li data-stage="ingest" class="{% if 'ingest' in appraisal.completed_stages %}is-done{% endif %}">Read the publication: text, tables, figure captions</li>
