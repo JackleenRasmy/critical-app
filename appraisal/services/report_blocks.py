@@ -14,7 +14,11 @@ Block shapes
 """
 from __future__ import annotations
 
+import re
+
 from django.utils import timezone
+
+DETAILS = ("summary", "full")
 
 
 def _fmt(v, suffix=""):
@@ -25,9 +29,17 @@ def _dt(value):
     return timezone.localtime(value).strftime("%d %B %Y, %H:%M") if value else ""
 
 
-def build_blocks(r: dict) -> list:
-    b = []
-    pub, st, ov, syn = r["publication"], r["status"], r["overall"], r["synthesis"]
+def _brief(text: str, limit: int = 220) -> str:
+    """First sentence of ``text``, shortened at a word boundary if still long."""
+    text = " ".join((text or "").split())
+    first = re.split(r"(?<=[.!?])\s+(?=[A-Z(])", text, maxsplit=1)[0]
+    if len(first) <= limit:
+        return first
+    return first[:limit].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+
+
+def _header(r: dict) -> list:
+    pub, st = r["publication"], r["status"]
     meta = []
     if pub["authors"]:
         meta.append(", ".join(pub["authors"][:12]) + (" et al." if len(pub["authors"]) > 12 else ""))
@@ -35,10 +47,18 @@ def build_blocks(r: dict) -> list:
                                   f"PMID {pub['pmid']}" if pub["pmid"] else ""] if x)
     if cite:
         meta.append(cite)
-    b.append(("title", pub["title"], meta))
-    b.append(("small", f"Report generated {_dt(r['generated_at'])} · Appraisal #{r['appraisal_id']} · "
-                       f"{st['human_items']} of {st['total_items']} assessed items reviewed by a human · "
-                       f"Checklist: {r['checklist']['name']} (version {r['checklist']['version']})"))
+    return [("title", pub["title"], meta),
+            ("small", f"Report generated {_dt(r['generated_at'])} · Appraisal #{r['appraisal_id']} · "
+                      f"{st['human_items']} of {st['total_items']} assessed items reviewed by a human · "
+                      f"Checklist: {r['checklist']['name']} (version {r['checklist']['version']})")]
+
+
+def build_blocks(r: dict, detail: str = "summary") -> list:
+    """``detail``: "summary" (short report, the default) or "full" (every explanation and quotation)."""
+    if detail != "full":
+        return _summary_blocks(r)
+    pub, st, ov, syn = r["publication"], r["status"], r["overall"], r["synthesis"]
+    b = _header(r)
 
     # A
     b.append(("h1", "A", "Publication Overview"))
@@ -227,6 +247,87 @@ def build_blocks(r: dict) -> list:
                                 f"{es['unverified']} not found in the extracted text"),
         ("Checklist source", f"{r['checklist']['source_file']} — {r['checklist']['publisher']}"),
         ("Checklist licence", r["checklist"]["licence"] or "—"),
-        ("AI model", (r["usage"] or {}).get("model", "—")),
     ]))
     return b
+
+
+def _summary_blocks(r: dict) -> list:
+    """Short report: the conclusions and the answers, without the per-item explanations and quotations."""
+    pub, st, ov, syn, d, c = r["publication"], r["status"], r["overall"], r["synthesis"], r["design"], r["casp"]
+    b = _header(r)
+    b.append(("small", "Summary report. The full report adds the reasoning and quoted evidence for every answer, "
+                       "the scoring criteria and the score calculation."))
+
+    # A
+    b.append(("h1", "A", "Publication and Study Design"))
+    conf = f"{round(d['confidence'] * 100)}%" if d["confidence"] is not None else "—"
+    b.append(("kv", [
+        ("Authors", (", ".join(pub["authors"][:6]) + (" et al." if len(pub["authors"]) > 6 else ""))
+                    or "Not identified in the publication"),
+        ("Source", " · ".join(x for x in [pub["journal"], pub["year"]] if x) or "Not identified"),
+        ("Study design", d["label"] + (f" — {d['description']}" if d["description"] else "")),
+        ("Classification", f"{d['source_label']} (AI confidence {conf})"),
+        ("CASP checklist", f"{r['checklist']['name']} (version {r['checklist']['version']})"),
+    ]))
+
+    # B
+    b.append(("h1", "B", "Executive Summary"))
+    b.append(("p", syn.get("executive_summary") or "Not generated."))
+
+    # C
+    b.append(("h1", "C", "Study at a Glance"))
+    b.append(("kv", [(f["label"], (_brief(f["text"], 320) if f["text"] else (f.get("note") or "Not generated."))
+                      + ("" if f.get("reported", True) else " (Not reported in the publication.)"))
+                     for f in r["summary"]]))
+
+    # D
+    b.append(("h1", "D", "CASP Checklist"))
+    cnt = c["counts"]
+    b.append(("table", ["Yes", "No", "Can't Tell", "Not Applicable", "Unanswered"],
+              [[str(cnt[k]) for k in ["Yes", "No", "Can't Tell", "Not Applicable", "Unanswered"]]],
+              [0.2, 0.2, 0.2, 0.2, 0.2]))
+    rows = []
+    for sec in c["sections"]:
+        for it in sec["items"]:
+            q = (it["parent_text"] + " — " if it["parent_text"] else "") + it["text"].replace("\n", " ")
+            rows.append([it["label"], q, it["answer"] or "Unanswered", _brief(it["explanation"])])
+    b.append(("table", ["#", "Question", "Answer", "Key reason"], rows, [0.07, 0.43, 0.14, 0.36]))
+
+    # E
+    b.append(("h1", "E", "Quality Scores"))
+    if ov.get("score") is None:
+        b.append(("p", "An overall score could not be calculated because no section was scored."))
+    else:
+        b.append(("image", "gauge", 5.0))
+        b.append(("p", f"Overall publication score: {ov['score']:g} out of 100 ({ov['band']})."
+                       + (" Includes reviewer-adjusted section scores." if ov.get("human_adjusted") else "")
+                       + (" Strongest: " + ", ".join(ov["strongest_labels"]) + ". Weakest: "
+                          + ", ".join(ov["weakest_labels"]) + "." if ov.get("strongest_labels") else "")))
+    b.append(("table", ["Section", "Score", "Methodology", "Reporting"],
+              [[s["label"], _fmt(s["score"]) if s["applicable"] else "N/A", _fmt(s["methodology_score"]),
+                _fmt(s["reporting_score"])] for s in r["scores"]], [0.46, 0.18, 0.18, 0.18]))
+
+    # F
+    b.append(("h1", "F", "Strengths, Limitations and Bias"))
+    for title, key in [("Strengths", "strengths"), ("Limitations", "limitations")]:
+        b.append(("h2", title))
+        b.append(("bullets", [i["point"] for i in syn.get(key, [])] or ["None identified." if syn else "Not generated."]))
+    b.append(("h2", "Potential sources of bias"))
+    if syn.get("biases"):
+        b.append(("table", ["Bias", "Likely impact", "Why"],
+                  [[i["bias_type"], _brief(i["likely_impact"], 120), _brief(i["explanation"])] for i in syn["biases"]],
+                  [0.22, 0.30, 0.48]))
+    else:
+        b.append(("p", "None identified." if syn else "Not generated."))
+
+    # G
+    b.append(("h1", "G", "Conclusion and Recommendations"))
+    b.append(("h2", "Overall appraisal"))
+    b.append(("p", syn.get("overall_appraisal") or "Not generated."))
+    b.append(("h2", "Clinical relevance"))
+    b.append(("p", syn.get("clinical_relevance") or "Not generated."))
+    b.append(("h2", "Recommendations"))
+    b.append(("bullets", syn.get("recommendations") or ["Not generated."]))
+
+    return b
+

@@ -1,9 +1,13 @@
 {% load appraisal_extras %}
 <div class="tabhead">
-  <div><h2>Final report</h2><p>Preview of the critical appraisal report. The PDF and Word exports contain exactly this content.</p></div>
+  <div><h2>Final report</h2>
+    <nav class="chips" aria-label="Report length" style="margin:10px 0 0">
+      <a href="?detail=summary" class="{% if detail == 'summary' %}is-on{% endif %}">Summary report</a>
+      <a href="?detail=full" class="{% if detail == 'full' %}is-on{% endif %}">Full report</a>
+    </nav></div>
   <div class="exportbar">
-    <a class="btn" href="{% url 'export' appraisal.pk 'pdf' %}">Export PDF</a>
-    <a class="btn btn--ghost" href="{% url 'export' appraisal.pk 'docx' %}">Export Word (DOCX)</a>
+    <a class="btn" href="{% url 'export' appraisal.pk 'pdf' %}?detail={{ detail }}">Export PDF</a>
+    <a class="btn btn--ghost" href="{% url 'export' appraisal.pk 'docx' %}?detail={{ detail }}">Export Word (DOCX)</a>
   </div>
 </div>
 

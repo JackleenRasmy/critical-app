@@ -97,7 +97,7 @@ def _para(text, style):
     return Paragraph(escape(str(text)).replace("\n", "<br/>"), style)
 
 
-def build_pdf(report: dict) -> bytes:
+def build_pdf(report: dict, detail: str = "summary") -> bytes:
     _register_fonts()
     st = _styles()
     images = render_charts(report)
@@ -117,7 +117,7 @@ def build_pdf(report: dict) -> bytes:
         ]))
         return t
 
-    for blk in build_blocks(report):
+    for blk in build_blocks(report, detail):
         kind = blk[0]
         if kind == "title":
             flow.append(_para("CRITICAL APPRAISAL REPORT", ParagraphStyle(
@@ -223,7 +223,7 @@ def _borders(table, colour="D9DDE3"):
     tbl_pr.append(borders)
 
 
-def build_docx(report: dict) -> bytes:
+def build_docx(report: dict, detail: str = "summary") -> bytes:
     images = render_charts(report)
     doc = Document()
     sec = doc.sections[0]
@@ -273,7 +273,7 @@ def build_docx(report: dict) -> bytes:
         doc.add_paragraph().paragraph_format.space_after = Pt(2)
         return t
 
-    for blk in build_blocks(report):
+    for blk in build_blocks(report, detail):
         kind = blk[0]
         if kind == "title":
             para("CRITICAL APPRAISAL REPORT", 8, ACCENT, bold=True, after=6)

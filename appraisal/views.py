@@ -17,7 +17,7 @@ from django.views.decorators.http import require_GET, require_POST
 from .context import reviewer_name
 from .models import Appraisal, CaspAnswer, CaspChecklist, Publication, ScoringProfile, SectionScore
 from .services import agent, casp_store, evidence as ev, exporters, pdf_ingest, report as report_service, scoring
-from .services.report_blocks import build_blocks
+from .services.report_blocks import DETAILS, build_blocks
 
 log = logging.getLogger("appraisal.views")
 TABS = [("overview", "Study information"), ("summary", "Structured summary"), ("casp", "CASP assessment"),
@@ -120,7 +120,9 @@ def appraisal_detail(request, pk, tab="overview"):
         rep = report_service.build(appraisal)
         ctx["report"] = rep
         if tab == "report":
-            ctx["blocks"] = [{"kind": b[0], "v": b[1:]} for b in build_blocks(rep)]
+            detail = request.GET.get("detail") if request.GET.get("detail") in DETAILS else "summary"
+            ctx["detail"] = detail
+            ctx["blocks"] = [{"kind": b[0], "v": b[1:]} for b in build_blocks(rep, detail)]
         if tab == "scores":
             ctx["profile"] = scoring.get_profile(appraisal.checklist.design_key)
     ctx["events"] = appraisal.events.all()[:12]
@@ -394,13 +396,14 @@ def export(request, pk, fmt):
         messages.error(request, "The report is not ready to export yet.")
         return redirect("appraisal", pk=pk, tab="report")
     rep = report_service.build(appraisal)
+    detail = request.GET.get("detail") if request.GET.get("detail") in DETAILS else "summary"
     stem = slugify(appraisal.publication.display_title)[:60] or f"appraisal-{pk}"
     suffix = "approved" if appraisal.is_approved else "draft"
     try:
         if fmt == "pdf":
-            body, ctype = exporters.build_pdf(rep), "application/pdf"
+            body, ctype = exporters.build_pdf(rep, detail), "application/pdf"
         elif fmt == "docx":
-            body = exporters.build_docx(rep)
+            body = exporters.build_docx(rep, detail)
             ctype = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
         else:
             raise Http404
@@ -410,9 +413,9 @@ def export(request, pk, fmt):
         log.exception("Export failed for appraisal %s", pk)
         messages.error(request, f"The {fmt.upper()} export failed: {exc}")
         return redirect("appraisal", pk=pk, tab="report")
-    appraisal.log(_actor(request), "exported", fmt.upper())
+    appraisal.log(_actor(request), "exported", f"{fmt.upper()} ({detail} report)")
     response = HttpResponse(body, content_type=ctype)
-    response["Content-Disposition"] = f'attachment; filename="critical-appraisal-{stem}-{suffix}.{fmt}"'
+    response["Content-Disposition"] = f'attachment; filename="critical-appraisal-{stem}-{detail}-{suffix}.{fmt}"'
     return response
 
 

@@ -289,7 +289,7 @@ class EndToEndTests(TestCase):
         self.client.post(f"/appraisals/{ap.pk}/casp/{a2.pk}/", {"answer": "No", "explanation": "x"})
         a2.refresh_from_db()
         self.assertEqual(a2.answer, "Yes")                                 # locked after approval
-        pdf = self.client.get(f"/appraisals/{ap.pk}/export/pdf/")
+        pdf = self.client.get(f"/appraisals/{ap.pk}/export/pdf/?detail=full")
         self.assertEqual(pdf["Content-Type"], "application/pdf")
         text = "\n".join(p.get_text() for p in pymupdf.open(stream=pdf.content, filetype="pdf"))
         for needle in ["Publication Overview", "Executive Summary", "Study Design Classification", "Structured Study Summary",
@@ -298,7 +298,7 @@ class EndToEndTests(TestCase):
                        "Further Investigation", "Human-approved by Dr Reviewer", "Human-edited",
                        "AI-generated", "p. 2, Methods", "Not found in source text"]:
             self.assertIn(needle, text, needle)
-        docx = self.client.get(f"/appraisals/{ap.pk}/export/docx/")
+        docx = self.client.get(f"/appraisals/{ap.pk}/export/docx/?detail=full")
         from docx import Document
         d = Document(io.BytesIO(docx.content))
         body = "\n".join(p.text for p in d.paragraphs) + "\n".join(c.text for t in d.tables for r_ in t.rows for c in r_.cells)
@@ -308,6 +308,22 @@ class EndToEndTests(TestCase):
         self.client.post(f"/appraisals/{ap.pk}/approve/", {"action": "reopen"})
         ap.refresh_from_db()
         self.assertEqual(ap.review_status, "in_review")
+
+        # The summary report is the default: same conclusions, much shorter, no per-item quotations.
+        short = self.client.get(f"/appraisals/{ap.pk}/export/pdf/")
+        self.assertIn("-summary-", short["Content-Disposition"])
+        short_doc = pymupdf.open(stream=short.content, filetype="pdf")
+        short_text = "\n".join(p.get_text() for p in short_doc)
+        for needle in ["Executive Summary", "Study at a Glance", "CASP Checklist", "Key reason", "Quality Scores",
+                       "Potential sources of bias", "Recommendations", "Was the assignment of participants"]:
+            self.assertIn(needle, short_text, needle)
+        self.assertNotIn("p. 2, Methods", short_text)
+        self.assertLess(short_doc.page_count, pymupdf.open(stream=pdf.content, filetype="pdf").page_count / 2)
+        self.assertEqual(self.client.get(f"/appraisals/{ap.pk}/export/docx/").status_code, 200)
+        page = self.client.get(f"/appraisals/{ap.pk}/report/")
+        self.assertContains(page, "Study at a Glance")
+        self.assertContains(page, "export/pdf/?detail=summary")
+        self.assertContains(self.client.get(f"/appraisals/{ap.pk}/report/?detail=full"), "Structured Study Summary")
 
     def test_uncertain_design_requires_user_confirmation(self):
         global FAKE
